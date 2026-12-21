@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8ec">
+  <title>ข้อสอบภาษาอังกฤษ ป.2 – P2 English Test</title>
+  <meta name="claude:search" content="A practice app for Thai Pathom 2 children preparing for the school English midterm. Children take a timed mock exam with listening, multiple-choice (ก ข ค ง) and letter-tile writing parts, or practise one unit at a time with instant feedback. Results show a Thai grade, scores per topic and a full answer key with Thai explanations.">
+  <style>
+/* =============================================================================
+   styles.css – P2 English Test App
+   Mobile-first, big touch targets for 7–8 year olds, print-paper feel for
+   the exam screen.
+   ========================================================================== */
+
+:root {
+  --color-bg: #fff8ec;
+  --color-paper: #ffffff;
+  --color-ink: #23324a;
+  --color-muted: #6b7890;
+  --color-line: #e5dccb;
+  --color-primary: #2f6fde;
+  --color-primary-dark: #1f50a8;
+  --color-accent: #ff9f1c;
+  --color-good: #2e9d43;
+  --color-good-bg: #e6f6e9;
+  --color-bad: #d93a3a;
+  --color-bad-bg: #fde9e9;
+  --color-chosen-bg: #e7efff;
+  --radius: 16px;
+  --font-thai: "Sarabun", "Noto Sans Thai", "Leelawadee UI", "Thonburi", "Tahoma", sans-serif;
+  --font-english: "Nunito", "Trebuchet MS", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-thai);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) 14px 130px;
+}
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 8px; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.1rem; }
+p { margin: 0 0 10px; }
+.muted { color: var(--color-muted); font-size: 0.9rem; }
+.en { font-family: var(--font-english); }
+.center { text-align: center; }
+.hidden { display: none !important; }
+
+/* ---------- Cards and buttons ---------- */
+
+.card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--color-primary-dark);
+  transition: transform 0.05s;
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--color-primary-dark); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-block { display: flex; width: 100%; margin-bottom: 12px; }
+.btn-secondary { background: #fff; color: var(--color-primary); border: 2px solid var(--color-primary); box-shadow: 0 4px 0 #c9d8f5; }
+.btn-accent { background: var(--color-accent); box-shadow: 0 4px 0 #c97700; }
+.btn-good { background: var(--color-good); box-shadow: 0 4px 0 #1f6e2e; }
+.btn-small { min-height: 40px; padding: 6px 12px; font-size: 0.9rem; }
+.btn-row { display: flex; gap: 10px; }
+.btn-row .btn { flex: 1; }
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  min-height: 84px;
+  margin-bottom: 12px;
+}
+.menu-button .menu-icon { font-size: 2.2rem; }
+.menu-button small { display: block; font-weight: 400; opacity: 0.85; font-size: 0.85rem; }
+
+input[type="text"] {
+  width: 100%;
+  font: inherit;
+  padding: 12px 14px;
+  border: 2px solid var(--color-line);
+  border-radius: 12px;
+}
+
+/* ---------- Home ---------- */
+
+.hero { text-align: center; padding: 8px 0 14px; }
+.hero-mascot { font-size: 4rem; line-height: 1; }
+.hero h1 { margin-top: 6px; }
+
+/* ---------- Settings ---------- */
+
+.segmented { display: flex; gap: 8px; margin-bottom: 12px; }
+.segmented button {
+  flex: 1; min-height: 48px; font: inherit; font-weight: 700;
+  border-radius: 12px; border: 2px solid var(--color-line); background: #fff; color: var(--color-ink);
+}
+.segmented button.active { border-color: var(--color-primary); background: var(--color-chosen-bg); color: var(--color-primary-dark); }
+
+.topic-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.topic-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border: 2px solid var(--color-line); border-radius: 12px; background: #fff;
+}
+.topic-item input { width: 24px; height: 24px; accent-color: var(--color-primary); }
+.topic-item .badge { margin-left: auto; font-size: 0.75rem; color: var(--color-muted); white-space: nowrap; }
+
+/* ---------- Exam cover ("หน้าปกข้อสอบ") ---------- */
+
+.paper-cover { border: 2px solid var(--color-ink); border-radius: 6px; }
+.paper-cover h1 { font-size: 1.35rem; text-align: center; }
+.paper-cover .subtitle { text-align: center; font-weight: 700; margin-bottom: 14px; }
+.paper-fields { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin-bottom: 12px; }
+.paper-fields div { border-bottom: 1px dotted var(--color-muted); padding: 4px 0; }
+.instructions { padding-left: 22px; margin: 6px 0 0; }
+.instructions li { margin-bottom: 4px; }
+
+/* ---------- Exam screen ---------- */
+
+.exam-top {
+  position: sticky; top: env(safe-area-inset-top); z-index: 5;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--color-bg); padding: 8px 0 10px; margin-bottom: 6px;
+}
+.exam-progress { font-weight: 700; }
+.timer {
+  font-family: var(--font-english); font-weight: 800; font-size: 1.05rem;
+  background: #fff; border: 2px solid var(--color-line); border-radius: 999px; padding: 4px 12px;
+}
+.timer.warning { border-color: var(--color-bad); color: var(--color-bad); }
+.progress-bar { height: 8px; background: #efe5d2; border-radius: 99px; overflow: hidden; margin-bottom: 12px; }
+.progress-bar > div { height: 100%; background: var(--color-accent); transition: width 0.25s; }
+
+.part-banner {
+  background: #fff3d6; border: 2px dashed var(--color-accent); border-radius: 12px;
+  padding: 10px 14px; margin-bottom: 12px;
+}
+.part-banner strong { display: block; }
+
+.question-number { font-weight: 800; color: var(--color-primary-dark); margin-right: 6px; }
+.question-instruction { font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
+.question-prompt {
+  font-family: var(--font-english); font-size: 1.6rem; font-weight: 800; text-align: center;
+  margin: 8px 0 12px; white-space: pre-line; word-break: break-word;
+}
+.question-prompt.long { font-size: 1.2rem; text-align: left; }
+.question-picture { text-align: center; margin: 6px 0 12px; }
+.passage {
+  font-family: var(--font-english); font-size: 1.1rem; line-height: 1.7;
+  background: #f7f9ff; border-left: 5px solid var(--color-primary); border-radius: 8px;
+  padding: 12px 14px; margin-bottom: 12px;
+}
+
+/* Display objects */
+.big-emoji { font-size: 5rem; line-height: 1.1; }
+.swatch-big { display: inline-block; width: 110px; height: 110px; border-radius: 50%; border: 3px solid #ccc; }
+.count-grid { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 300px; font-size: 2.4rem; }
+
+/* Scene for in / on / under / next to */
+.scene { position: relative; width: 150px; height: 120px; margin: 0 auto; }
+.scene-subject { position: absolute; font-size: 40px; line-height: 1; }
+.scene-box {
+  position: absolute; bottom: 0; width: 80px; height: 52px; z-index: 2;
+  background: linear-gradient(#c98b4f, #a76a35); border: 3px solid #7a4b26; border-radius: 4px;
+}
+.scene-table { position: absolute; bottom: 0; width: 110px; height: 70px; }
+.scene-table .top { position: absolute; top: 0; left: 0; right: 0; height: 12px; background: #8d5a2b; border-radius: 4px; }
+.scene-table .leg { position: absolute; top: 10px; bottom: 0; width: 10px; background: #8d5a2b; }
+.scene-table .leg.left { left: 6px; }
+.scene-table .leg.right { right: 6px; }
+.option .scene { transform: scale(0.72); margin: -16px -21px; }
+
+/* Options (ก ข ค ง) */
+.options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.options.grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.option { min-width: 0; }
+.option {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  min-height: 60px; width: 100%; padding: 10px 14px;
+  font: inherit; text-align: left; color: var(--color-ink);
+  background: #fff; border: 3px solid var(--color-line); border-radius: 14px; cursor: pointer;
+}
+.options.grid-2 .option { flex-direction: column; justify-content: center; text-align: center; min-height: 120px; }
+.options.grid-2.text-only .option { min-height: 64px; padding-top: 22px; }
+.option .letter {
+  flex: none; width: 34px; height: 34px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #f1ece2; font-weight: 800;
+}
+.options.grid-2 .option .letter { position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; font-size: 0.85rem; }
+.option .opt-text { font-size: 1.15rem; font-weight: 600; }
+.option .opt-text.en { font-size: 1.3rem; }
+.option .opt-emoji { font-size: 3rem; line-height: 1.1; }
+.option .swatch { display: inline-block; width: 64px; height: 64px; border-radius: 50%; border: 3px solid #ccc; }
+.option.chosen { border-color: var(--color-primary); background: var(--color-chosen-bg); }
+.option.chosen .letter { background: var(--color-primary); color: #fff; }
+.option.correct { border-color: var(--color-good); background: var(--color-good-bg); }
+.option.correct .letter { background: var(--color-good); color: #fff; }
+.option.wrong { border-color: var(--color-bad); background: var(--color-bad-bg); }
+.option.wrong .letter { background: var(--color-bad); color: #fff; }
+.option:disabled { cursor: default; }
+
+/* Listening */
+.listen-box { text-align: center; margin: 4px 0 14px; }
+.listen-button { font-size: 1.15rem; min-height: 70px; padding: 10px 26px; }
+.listen-button .speaker { font-size: 2rem; }
+
+/* Spelling with tiles */
+.spell-slots { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 8px 0 18px; }
+.slot {
+  width: 48px; height: 58px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-english); font-size: 1.8rem; font-weight: 800;
+  border: 3px solid var(--color-line); background: #fff;
+}
+.slot.given { background: #f4f1ea; color: var(--color-muted); }
+.slot.blank { border-style: dashed; border-color: var(--color-primary); cursor: pointer; }
+.slot.filled { border-style: solid; color: var(--color-primary-dark); }
+.slot.correct { border-color: var(--color-good); background: var(--color-good-bg); color: var(--color-good); }
+.slot.wrong { border-color: var(--color-bad); background: var(--color-bad-bg); color: var(--color-bad); }
+.tiles { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.tile {
+  width: 56px; height: 56px; border-radius: 12px; border: 0; cursor: pointer;
+  font-family: var(--font-english); font-size: 1.7rem; font-weight: 800;
+  background: var(--color-accent); color: #fff; box-shadow: 0 4px 0 #c97700;
+}
+.tile:disabled { opacity: 0.25; box-shadow: none; }
+
+/* Feedback (practice) and explanation (review) */
+.feedback { border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-weight: 600; }
+.feedback.good { background: var(--color-good-bg); color: #1d6a2c; }
+.feedback.bad { background: var(--color-bad-bg); color: #9c2121; }
+.feedback .answer-line { font-family: var(--font-english); }
+
+/* Bottom navigation of the exam */
+.exam-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+  background: rgba(255, 248, 236, 0.97); border-top: 1px solid var(--color-line);
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+}
+.exam-nav .inner { max-width: 720px; margin: 0 auto; display: flex; gap: 10px; }
+.exam-nav .btn { flex: 1; min-height: 50px; }
+.exam-nav .btn-grid { flex: 0 0 56px; padding: 0; }
+
+/* Question overview (สารบัญข้อสอบ) */
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 8px; }
+.overview-grid button {
+  height: 48px; border-radius: 10px; font: inherit; font-weight: 800;
+  border: 2px solid var(--color-line); background: #fff; color: var(--color-ink);
+}
+.overview-grid button.answered { background: var(--color-chosen-bg); border-color: var(--color-primary); color: var(--color-primary-dark); }
+.overview-grid button.current { outline: 3px solid var(--color-accent); }
+.overview-grid button.correct { background: var(--color-good-bg); border-color: var(--color-good); color: var(--color-good); }
+.overview-grid button.wrong { background: var(--color-bad-bg); border-color: var(--color-bad); color: var(--color-bad); }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 20; background: rgba(20, 30, 50, 0.45);
+  display: flex; align-items: center; justify-content: center; padding: 18px;
+}
+.modal { background: #fff; border-radius: var(--radius); padding: 20px; max-width: 460px; width: 100%; max-height: 85vh; overflow: auto; }
+
+/* ---------- Results ---------- */
+
+.score-hero { text-align: center; }
+.score-big { font-family: var(--font-english); font-size: 3.4rem; font-weight: 900; line-height: 1; margin: 6px 0; }
+.grade-badge {
+  display: inline-block; margin: 6px 0 10px; padding: 6px 16px; border-radius: 999px;
+  background: var(--color-primary); color: #fff; font-weight: 800; font-size: 1.15rem;
+}
+.stars { font-size: 2rem; letter-spacing: 4px; }
+.result-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.result-table td { padding: 8px 4px; border-bottom: 1px solid var(--color-line); }
+.result-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+.bar { height: 8px; border-radius: 99px; background: #efe5d2; overflow: hidden; margin-top: 4px; }
+.bar > div { height: 100%; }
+.weak { color: var(--color-bad); font-weight: 700; }
+
+.review-item { border-left: 6px solid var(--color-line); }
+.review-item.is-correct { border-left-color: var(--color-good); }
+.review-item.is-wrong { border-left-color: var(--color-bad); }
+
+.history-row { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--color-line); }
+.history-row:last-child { border-bottom: 0; }
+
+.notice { background: #fff3d6; border-radius: 12px; padding: 10px 14px; font-size: 0.92rem; margin-bottom: 14px; }
+
+@media (min-width: 560px) {
+  .options.text-options { grid-template-columns: 1fr 1fr; }
+  .topic-list { grid-template-columns: 1fr 1fr; }
+}
+
+</style>
+</head>
+<body>
+  <!-- Screens are rendered into #app by js/app.js; dialogs into #modal-root. -->
+  <main id="app"></main>
+  <div id="modal-root"></div>
+
+  <!-- Data banks first, then logic, then the user interface. -->
+  <script>
+/**
+ * vocabulary.js
+ * -----------------------------------------------------------------------------
+ * Word bank for the P2 English Test App (Pathom 2 / ป.2).
+ *
+ * Every topic matches a unit that Thai P2 English textbooks usually cover.
+ * Each word has:
+ *   en     - the English word as written in the textbook
+ *   th     - Thai meaning (what a Thai teacher would accept)
+ *   pic    - an emoji used as the "picture" on the test paper
+ *            (null = no clear picture; the word is then only used in
+ *             text-based questions such as spelling or Thai <-> English)
+ *
+ * Topic fields:
+ *   id         - stable key used in settings and statistics
+ *   nameTh     - Thai topic name shown to children/parents
+ *   semester   - 1 or 2: in which semester the unit is normally taught
+ *   groupTh    - Thai word for the category, used in "ข้อใดเป็น..." questions
+ *   oddOneOut  - false if the topic should not be used in "ไม่เข้าพวก"
+ *                questions (because words overlap with another topic)
+ * -----------------------------------------------------------------------------
+ */
+window.P2 = window.P2 || {};
+
+P2.VOCABULARY_TOPICS = [
+  {
+    id: 'animals', nameTh: 'สัตว์ (Animals)', semester: 1, groupTh: 'สัตว์',
+    words: [
+      { en: 'cat', th: 'แมว', pic: '🐱' },
+      { en: 'dog', th: 'สุนัข', pic: '🐶' },
+      { en: 'bird', th: 'นก', pic: '🐦' },
+      { en: 'fish', th: 'ปลา', pic: '🐟' },
+      { en: 'duck', th: 'เป็ด', pic: '🦆' },
+      { en: 'cow', th: 'วัว', pic: '🐮' },
+      { en: 'pig', th: 'หมู', pic: '🐷' },
+      { en: 'hen', th: 'ไก่', pic: '🐔' },
+      { en: 'rabbit', th: 'กระต่าย', pic: '🐰' },
+      { en: 'elephant', th: 'ช้าง', pic: '🐘' },
+      { en: 'monkey', th: 'ลิง', pic: '🐒' },
+      { en: 'tiger', th: 'เสือ', pic: '🐯' },
+      { en: 'lion', th: 'สิงโต', pic: '🦁' },
+      { en: 'frog', th: 'กบ', pic: '🐸' },
+      { en: 'horse', th: 'ม้า', pic: '🐴' },
+      { en: 'snake', th: 'งู', pic: '🐍' },
+      { en: 'bear', th: 'หมี', pic: '🐻' },
+      { en: 'ant', th: 'มด', pic: '🐜' },
+    ],
+  },
+  {
+    id: 'school', nameTh: 'อุปกรณ์การเรียน (School things)', semester: 1, groupTh: 'อุปกรณ์การเรียน',
+    words: [
+      { en: 'book', th: 'หนังสือ', pic: '📕' },
+      { en: 'pen', th: 'ปากกา', pic: '🖊️' },
+      { en: 'pencil', th: 'ดินสอ', pic: '✏️' },
+      { en: 'ruler', th: 'ไม้บรรทัด', pic: '📏' },
+      { en: 'bag', th: 'กระเป๋า', pic: '🎒' },
+      { en: 'scissors', th: 'กรรไกร', pic: '✂️' },
+      { en: 'crayon', th: 'สีเทียน', pic: '🖍️' },
+      { en: 'chair', th: 'เก้าอี้', pic: '🪑' },
+      { en: 'clock', th: 'นาฬิกา', pic: '🕐' },
+      { en: 'eraser', th: 'ยางลบ', pic: null },
+      { en: 'desk', th: 'โต๊ะเรียน', pic: null },
+      { en: 'computer', th: 'คอมพิวเตอร์', pic: '💻' },
+    ],
+  },
+  {
+    id: 'body', nameTh: 'ส่วนต่าง ๆ ของร่างกาย (My body)', semester: 1, groupTh: 'ส่วนของร่างกาย',
+    words: [
+      { en: 'eye', th: 'ตา', pic: '👁️' },
+      { en: 'ear', th: 'หู', pic: '👂' },
+      { en: 'nose', th: 'จมูก', pic: '👃' },
+      { en: 'mouth', th: 'ปาก', pic: '👄' },
+      { en: 'hand', th: 'มือ', pic: '✋' },
+      { en: 'foot', th: 'เท้า', pic: '🦶' },
+      { en: 'leg', th: 'ขา', pic: '🦵' },
+      { en: 'arm', th: 'แขน', pic: '💪' },
+      { en: 'tooth', th: 'ฟัน', pic: '🦷' },
+      { en: 'head', th: 'ศีรษะ', pic: null },
+      { en: 'hair', th: 'ผม', pic: null },
+    ],
+  },
+  {
+    id: 'family', nameTh: 'ครอบครัว (My family)', semester: 1, groupTh: 'สมาชิกในครอบครัว',
+    words: [
+      { en: 'father', th: 'พ่อ', pic: '👨' },
+      { en: 'mother', th: 'แม่', pic: '👩' },
+      { en: 'brother', th: 'พี่ชาย / น้องชาย', pic: '👦' },
+      { en: 'sister', th: 'พี่สาว / น้องสาว', pic: '👧' },
+      { en: 'grandfather', th: 'ปู่ / ตา', pic: '👴' },
+      { en: 'grandmother', th: 'ย่า / ยาย', pic: '👵' },
+      { en: 'baby', th: 'ทารก', pic: '👶' },
+    ],
+  },
+  {
+    id: 'colors', nameTh: 'สี (Colors)', semester: 1, groupTh: 'สี', oddOneOut: false,
+    // Colours are drawn as round swatches; "swatch" is a CSS colour.
+    words: [
+      { en: 'red', th: 'สีแดง', pic: null, swatch: '#e53935' },
+      { en: 'blue', th: 'สีน้ำเงิน / สีฟ้า', pic: null, swatch: '#1e63d6' },
+      { en: 'green', th: 'สีเขียว', pic: null, swatch: '#2e9d43' },
+      { en: 'yellow', th: 'สีเหลือง', pic: null, swatch: '#fdd835' },
+      { en: 'black', th: 'สีดำ', pic: null, swatch: '#111111' },
+      { en: 'white', th: 'สีขาว', pic: null, swatch: '#ffffff' },
+      { en: 'pink', th: 'สีชมพู', pic: null, swatch: '#f48fb1' },
+      { en: 'purple', th: 'สีม่วง', pic: null, swatch: '#7b3fb0' },
+      { en: 'brown', th: 'สีน้ำตาล', pic: null, swatch: '#7a4b26' },
+      { en: 'orange', th: 'สีส้ม', pic: null, swatch: '#fb8c00' },
+    ],
+  },
+  {
+    id: 'shapes', nameTh: 'รูปทรง (Shapes)', semester: 1, groupTh: 'รูปทรง',
+    words: [
+      { en: 'circle', th: 'วงกลม', pic: '🔵' },
+      { en: 'square', th: 'สี่เหลี่ยมจัตุรัส', pic: '🟦' },
+      { en: 'triangle', th: 'สามเหลี่ยม', pic: '🔺' },
+      { en: 'star', th: 'ดาว', pic: '⭐' },
+      { en: 'heart', th: 'หัวใจ', pic: '❤️' },
+    ],
+  },
+  {
+    id: 'fruits', nameTh: 'ผลไม้ (Fruits)', semester: 2, groupTh: 'ผลไม้', oddOneOut: true,
+    words: [
+      { en: 'apple', th: 'แอปเปิล', pic: '🍎' },
+      { en: 'banana', th: 'กล้วย', pic: '🍌' },
+      { en: 'orange', th: 'ส้ม', pic: '🍊' },
+      { en: 'mango', th: 'มะม่วง', pic: '🥭' },
+      { en: 'grapes', th: 'องุ่น', pic: '🍇' },
+      { en: 'watermelon', th: 'แตงโม', pic: '🍉' },
+      { en: 'pineapple', th: 'สับปะรด', pic: '🍍' },
+      { en: 'coconut', th: 'มะพร้าว', pic: '🥥' },
+      { en: 'strawberry', th: 'สตรอว์เบอร์รี', pic: '🍓' },
+    ],
+  },
+  {
+    id: 'food', nameTh: 'อาหารและเครื่องดื่ม (Food & drinks)', semester: 2, groupTh: 'อาหารหรือเครื่องดื่ม',
+    words: [
+      { en: 'rice', th: 'ข้าว', pic: '🍚' },
+      { en: 'egg', th: 'ไข่', pic: '🥚' },
+      { en: 'bread', th: 'ขนมปัง', pic: '🍞' },
+      { en: 'milk', th: 'นม', pic: '🥛' },
+      { en: 'water', th: 'น้ำ', pic: '💧' },
+      { en: 'cake', th: 'เค้ก', pic: '🍰' },
+      { en: 'ice cream', th: 'ไอศกรีม', pic: '🍦' },
+      { en: 'noodles', th: 'ก๋วยเตี๋ยว / บะหมี่', pic: '🍜' },
+      { en: 'juice', th: 'น้ำผลไม้', pic: '🧃' },
+      { en: 'candy', th: 'ลูกอม', pic: '🍬' },
+      { en: 'chicken', th: 'เนื้อไก่', pic: '🍗' },
+    ],
+  },
+  {
+    id: 'toys', nameTh: 'ของเล่น (Toys)', semester: 2, groupTh: 'ของเล่น',
+    words: [
+      { en: 'ball', th: 'ลูกบอล', pic: '⚽' },
+      { en: 'kite', th: 'ว่าว', pic: '🪁' },
+      { en: 'car', th: 'รถยนต์', pic: '🚗' },
+      { en: 'teddy bear', th: 'ตุ๊กตาหมี', pic: '🧸' },
+      { en: 'robot', th: 'หุ่นยนต์', pic: '🤖' },
+      { en: 'balloon', th: 'ลูกโป่ง', pic: '🎈' },
+      { en: 'train', th: 'รถไฟ', pic: '🚂' },
+      { en: 'yo-yo', th: 'โยโย่', pic: '🪀' },
+      { en: 'doll', th: 'ตุ๊กตา', pic: null },
+    ],
+  },
+  {
+    id: 'clothes', nameTh: 'เสื้อผ้า (Clothes)', semester: 2, groupTh: 'เครื่องแต่งกาย',
+    words: [
+      { en: 'shirt', th: 'เสื้อ', pic: '👕' },
+      { en: 'dress', th: 'ชุดกระโปรง', pic: '👗' },
+      { en: 'hat', th: 'หมวก', pic: '👒' },
+      { en: 'cap', th: 'หมวกแก๊ป', pic: '🧢' },
+      { en: 'shoes', th: 'รองเท้า', pic: '👟' },
+      { en: 'socks', th: 'ถุงเท้า', pic: '🧦' },
+      { en: 'pants', th: 'กางเกง', pic: '👖' },
+      { en: 'skirt', th: 'กระโปรง', pic: null },
+    ],
+  },
+  {
+    id: 'weather', nameTh: 'สภาพอากาศ (Weather)', semester: 2, groupTh: 'สภาพอากาศ',
+    words: [
+      { en: 'sunny', th: 'แดดออก', pic: '☀️' },
+      { en: 'rainy', th: 'ฝนตก', pic: '🌧️' },
+      { en: 'cloudy', th: 'มีเมฆมาก', pic: '☁️' },
+      { en: 'windy', th: 'ลมแรง', pic: '🌬️' },
+      { en: 'hot', th: 'ร้อน', pic: '🥵' },
+      { en: 'cold', th: 'หนาว', pic: '🥶' },
+    ],
+  },
+  {
+    id: 'actions', nameTh: 'กิจกรรม / ฉันทำได้ (Actions – I can)', semester: 2, groupTh: 'คำกริยา (การกระทำ)',
+    words: [
+      { en: 'run', th: 'วิ่ง', pic: '🏃' },
+      { en: 'swim', th: 'ว่ายน้ำ', pic: '🏊' },
+      { en: 'dance', th: 'เต้นรำ', pic: '💃' },
+      { en: 'sing', th: 'ร้องเพลง', pic: '🎤' },
+      { en: 'read', th: 'อ่าน', pic: '📖' },
+      { en: 'write', th: 'เขียน', pic: '✍️' },
+      { en: 'sleep', th: 'นอนหลับ', pic: '😴' },
+      { en: 'cook', th: 'ทำอาหาร', pic: '🍳' },
+      { en: 'climb', th: 'ปีน', pic: '🧗' },
+      { en: 'ride a bike', th: 'ขี่จักรยาน', pic: '🚴' },
+      { en: 'jump', th: 'กระโดด', pic: null },
+    ],
+  },
+  {
+    id: 'feelings', nameTh: 'ความรู้สึก (Feelings)', semester: 2, groupTh: 'ความรู้สึก',
+    words: [
+      { en: 'happy', th: 'มีความสุข / ดีใจ', pic: '😀' },
+      { en: 'sad', th: 'เศร้า / เสียใจ', pic: '😢' },
+      { en: 'angry', th: 'โกรธ', pic: '😠' },
+      { en: 'tired', th: 'เหนื่อย', pic: '😫' },
+      { en: 'scared', th: 'กลัว', pic: '😨' },
+      { en: 'sleepy', th: 'ง่วงนอน', pic: '😪' },
+    ],
+  },
+];
+
+/** Numbers 1-20 plus tens; used by the number and counting generators. */
+P2.NUMBERS = [
+  [1, 'one'], [2, 'two'], [3, 'three'], [4, 'four'], [5, 'five'],
+  [6, 'six'], [7, 'seven'], [8, 'eight'], [9, 'nine'], [10, 'ten'],
+  [11, 'eleven'], [12, 'twelve'], [13, 'thirteen'], [14, 'fourteen'],
+  [15, 'fifteen'], [16, 'sixteen'], [17, 'seventeen'], [18, 'eighteen'],
+  [19, 'nineteen'], [20, 'twenty'], [30, 'thirty'], [40, 'forty'],
+  [50, 'fifty'], [60, 'sixty'], [70, 'seventy'], [80, 'eighty'],
+  [90, 'ninety'], [100, 'one hundred'],
+].map(([value, en]) => ({ value, en }));
+
+/** Days of the week in calendar order (Sunday first, as on Thai calendars). */
+P2.DAYS = [
+  { en: 'Sunday', th: 'วันอาทิตย์' },
+  { en: 'Monday', th: 'วันจันทร์' },
+  { en: 'Tuesday', th: 'วันอังคาร' },
+  { en: 'Wednesday', th: 'วันพุธ' },
+  { en: 'Thursday', th: 'วันพฤหัสบดี' },
+  { en: 'Friday', th: 'วันศุกร์' },
+  { en: 'Saturday', th: 'วันเสาร์' },
+];
+
+/** Things with an obvious colour, for "What color is the ...?" questions. */
+P2.COLORED_THINGS = [
+  { en: 'banana', pic: '🍌', color: 'yellow' },
+  { en: 'apple', pic: '🍎', color: 'red' },
+  { en: 'strawberry', pic: '🍓', color: 'red' },
+  { en: 'frog', pic: '🐸', color: 'green' },
+  { en: 'leaf', pic: '🍃', color: 'green' },
+  { en: 'grapes', pic: '🍇', color: 'purple' },
+  { en: 'carrot', pic: '🥕', color: 'orange' },
+  { en: 'chocolate', pic: '🍫', color: 'brown' },
+  { en: 'milk', pic: '🥛', color: 'white' },
+  { en: 'sun', pic: '🌞', color: 'yellow' },
+];
+
+</script>
+  <script>
+/**
+ * sentenceBank.js
+ * -----------------------------------------------------------------------------
+ * Hand-written test items in the style of Thai P2 school papers.
+ *
+ * Item format (all banks):
+ *   prompt   - question text (English sentence and/or Thai instruction)
+ *   options  - answer choices; THE FIRST ONE IS ALWAYS THE CORRECT ANSWER.
+ *              The exam builder shuffles them before showing.
+ *   explain  - short Thai explanation shown in the answer review
+ *   topic    - grammar | dialogue | classroom (used for statistics/filters)
+ *
+ * Reading passages have a list of questions in the same format.
+ * -----------------------------------------------------------------------------
+ */
+window.P2 = window.P2 || {};
+
+/** Grammar: is/am/are, a/an, this/these, he/she, plurals, can, capitals. */
+P2.GRAMMAR_ITEMS = [
+  { prompt: 'This ___ a cat.', options: ['is', 'are', 'am', 'an'], explain: 'This (สิ่งเดียว) ใช้คู่กับ is → This is a cat.' },
+  { prompt: 'These ___ apples.', options: ['are', 'is', 'am', 'a'], explain: 'These (หลายสิ่ง) ใช้คู่กับ are → These are apples.' },
+  { prompt: 'I ___ a student.', options: ['am', 'is', 'are', 'an'], explain: 'I ใช้คู่กับ am เสมอ → I am a student.' },
+  { prompt: 'You ___ my friend.', options: ['are', 'is', 'am', 'a'], explain: 'You ใช้คู่กับ are → You are my friend.' },
+  { prompt: 'She ___ my sister.', options: ['is', 'are', 'am', 'be'], explain: 'He / She / It ใช้คู่กับ is.' },
+  { prompt: 'We ___ happy.', options: ['are', 'is', 'am', 'an'], explain: 'We (พวกเรา) ใช้คู่กับ are.' },
+  { prompt: '👨 ___ is my father.', options: ['He', 'She', 'It', 'They'], explain: 'ผู้ชาย 1 คน ใช้ He (เขา ผู้ชาย).' },
+  { prompt: '👩 ___ is my mother.', options: ['She', 'He', 'It', 'We'], explain: 'ผู้หญิง 1 คน ใช้ She (เธอ ผู้หญิง).' },
+  { prompt: '🐶 ___ is a dog.', options: ['It', 'He', 'She', 'They'], explain: 'สัตว์หรือสิ่งของ 1 อย่าง ใช้ It.' },
+  { prompt: 'I have ___ apple.', options: ['an', 'a', 'two', 'are'], explain: 'apple ขึ้นต้นด้วยเสียงสระ (a) จึงใช้ an.' },
+  { prompt: 'I have ___ dog.', options: ['a', 'an', 'three', 'is'], explain: 'dog ขึ้นต้นด้วยเสียงพยัญชนะ จึงใช้ a.' },
+  { prompt: 'It is ___ egg.', options: ['an', 'a', 'two', 'am'], explain: 'egg ขึ้นต้นด้วยสระ e จึงใช้ an.' },
+  { prompt: 'It is ___ elephant.', options: ['an', 'a', 'is', 'two'], explain: 'elephant ขึ้นต้นด้วยสระ e จึงใช้ an.' },
+  { prompt: 'This is ___ orange.', options: ['an', 'a', 'are', 'three'], explain: 'orange ขึ้นต้นด้วยสระ o จึงใช้ an.' },
+  { prompt: 'I can see three ___.', options: ['birds', 'bird', 'a bird', 'an bird'], explain: 'มากกว่า 1 ต้องเติม s → three birds.' },
+  { prompt: 'She has two ___.', options: ['cats', 'cat', 'a cat', 'an cat'], explain: 'two (2 ตัว) ต้องเติม s → two cats.' },
+  { prompt: 'There ___ a bird in the tree.', options: ['is', 'are', 'am', 'be'], explain: 'สิ่งเดียว (a bird) ใช้ There is.' },
+  { prompt: 'There ___ five ducks.', options: ['are', 'is', 'am', 'a'], explain: 'หลายสิ่ง (five ducks) ใช้ There are.' },
+  { prompt: 'I ___ swim. 🏊', options: ['can', 'am', 'is', 'are'], explain: 'can = สามารถ ใช้หน้าคำกริยา → I can swim.' },
+  { prompt: 'Can you ride a bike?  Yes, I ___.', options: ['can', "can't", 'am', 'do'], explain: 'ตอบรับว่าทำได้ → Yes, I can.' },
+  { prompt: 'Can a fish fly?  No, it ___.', options: ["can't", 'can', 'is', 'does'], explain: 'ปลาบินไม่ได้ → No, it can\'t (cannot).' },
+  { prompt: 'Can a bird fly?  ___', options: ['Yes, it can.', "No, it can't.", 'Yes, it is.', 'No, I am.'], explain: 'นกบินได้ → Yes, it can.' },
+  { prompt: 'Do you like bananas?  Yes, I ___.', options: ['do', 'am', 'is', 'can'], explain: 'ถามด้วย Do ตอบด้วย do → Yes, I do.' },
+  { prompt: 'Do you like snakes?  No, I ___.', options: ["don't", 'do', 'am not', "isn't"], explain: 'ถามด้วย Do ตอบปฏิเสธด้วย don\'t.' },
+  { prompt: 'What color is it?  It is ___.', options: ['red', 'Monday', 'three', 'a cat'], explain: 'ถามสี (What color) ต้องตอบเป็นสี.' },
+  { prompt: 'What day is today?  Today is ___.', options: ['Monday', 'sunny', 'red', 'seven'], explain: 'ถามวัน (What day) ต้องตอบชื่อวัน.' },
+  { prompt: 'How old are you?  I am ___ years old.', options: ['eight', 'happy', 'Monday', 'blue'], explain: 'How old ถามอายุ ตอบเป็นตัวเลข.' },
+  { prompt: 'How many pencils?  ___', options: ['Five pencils.', 'Red pencils.', 'It is a pencil.', 'Yes, it is.'], explain: 'How many ถามจำนวน ตอบเป็นตัวเลข.' },
+  { prompt: 'How is the weather today?  It is ___.', options: ['sunny', 'Sunday', 'seven', 'a sun'], explain: 'ถามสภาพอากาศ ตอบ sunny / rainy / cloudy ฯลฯ' },
+  { prompt: 'My name ___ Ploy.', options: ['is', 'are', 'am', 'be'], explain: 'My name is ... = ฉันชื่อ ...' },
+  { prompt: 'ข้อใดเขียนถูกต้อง', options: ['My name is Ben.', 'my name is ben.', 'My Name is ben.', 'my name is Ben'], explain: 'ต้นประโยคและชื่อคนขึ้นต้นด้วยตัวพิมพ์ใหญ่ และจบด้วยจุด (.)' },
+  { prompt: 'ข้อใดเขียนถูกต้อง', options: ['How are you?', 'How are you.', 'how are you?', 'How are you,'], explain: 'ประโยคคำถามจบด้วยเครื่องหมาย ? และขึ้นต้นด้วยตัวพิมพ์ใหญ่' },
+  { prompt: 'ข้อใดเรียงประโยคถูกต้อง', options: ['This is a pen.', 'Is this pen a.', 'A pen this is.', 'Pen is a this.'], explain: 'This is a pen. = นี่คือปากกา' },
+  { prompt: 'ข้อใดเรียงประโยคถูกต้อง', options: ['I like milk.', 'Milk I like.', 'Like I milk.', 'I milk like.'], explain: 'ประธาน + กริยา + กรรม → I like milk.' },
+  { prompt: 'ข้อใดเป็นจำนวนมากกว่า 1 (พหูพจน์)', options: ['two books', 'a book', 'one book', 'an book'], explain: 'มากกว่า 1 ต้องเติม s → two books.' },
+  { prompt: 'Look! The elephant is very ___.', options: ['big', 'small', 'sad', 'Monday'], explain: 'ช้างตัวใหญ่ → big.' },
+  { prompt: 'An ant is very ___.', options: ['small', 'big', 'tall', 'hot'], explain: 'มดตัวเล็ก → small.' },
+  { prompt: 'I am hungry. I want to ___.', options: ['eat', 'sleep', 'swim', 'sing'], explain: 'hungry = หิว จึงอยากกิน (eat).' },
+  { prompt: 'I am tired. I want to ___.', options: ['sleep', 'run', 'dance', 'jump'], explain: 'tired = เหนื่อย จึงอยากนอน (sleep).' },
+  { prompt: 'It is rainy. Take your ___.', options: ['umbrella', 'kite', 'ice cream', 'ball'], explain: 'ฝนตกต้องใช้ร่ม (umbrella).' },
+];
+
+/** Dialogues: choose the best reply (บทสนทนา). */
+P2.DIALOGUE_ITEMS = [
+  { prompt: 'A: Hello!\nB: ___', options: ['Hi!', 'Goodbye.', 'Thank you.', "I'm sorry."], explain: 'ทักทาย Hello! ตอบ Hi! / Hello!' },
+  { prompt: 'A: How are you?\nB: ___', options: ["I'm fine, thank you.", "I'm seven.", 'My name is Nok.', 'It is a cat.'], explain: 'How are you? = สบายดีไหม ตอบ I\'m fine, thank you.' },
+  { prompt: 'A: Thank you.\nB: ___', options: ["You're welcome.", 'Thank you.', 'Hello.', 'Yes, I can.'], explain: 'เมื่อมีคนขอบคุณ ตอบ You\'re welcome. (ไม่เป็นไร ด้วยความยินดี)' },
+  { prompt: 'A: Goodbye.\nB: ___', options: ['See you.', 'Good morning.', 'How are you?', 'Nice to meet you.'], explain: 'ลาก่อน ตอบ Goodbye. / See you.' },
+  { prompt: "A: What's your name?\nB: ___", options: ['My name is Ploy.', "I'm fine.", "I'm eight.", 'It is red.'], explain: 'ถามชื่อ ตอบ My name is ...' },
+  { prompt: 'A: How old are you?\nB: ___', options: ["I'm eight years old.", "I'm fine.", 'My name is Tom.', "It's Monday."], explain: 'How old = อายุเท่าไร' },
+  { prompt: "A: I'm sorry.\nB: ___", options: ["That's OK.", 'Thank you.', 'Hello.', 'Yes, it is.'], explain: 'เมื่อมีคนขอโทษ ตอบ That\'s OK. / It\'s OK.' },
+  { prompt: 'A: Good morning, teacher.\nB: ___', options: ['Good morning, class.', 'Good night.', 'Goodbye.', 'Thank you.'], explain: 'ทักทายตอนเช้า ตอบ Good morning.' },
+  { prompt: 'A: Nice to meet you.\nB: ___', options: ['Nice to meet you, too.', "I'm sorry.", 'Goodbye.', "I'm seven."], explain: 'ยินดีที่ได้รู้จัก ตอบ Nice to meet you, too.' },
+  { prompt: 'A: May I come in?\nB: ___', options: ['Yes, come in.', 'Goodbye.', "I'm fine.", 'It is a dog.'], explain: 'ขออนุญาตเข้าห้อง ครูตอบ Yes, come in.' },
+  { prompt: 'A: What is this?\nB: ___', options: ["It's a pen.", "I'm fine.", 'Yes, I can.', "I'm seven."], explain: 'What is this? = นี่คืออะไร ตอบ It\'s a ...' },
+  { prompt: 'A: Happy birthday!\nB: ___', options: ['Thank you.', "You're welcome.", "I'm sorry.", 'Good night.'], explain: 'เมื่อมีคนอวยพรวันเกิด ตอบ Thank you.' },
+  { prompt: 'A: Can I borrow your pencil?\nB: ___', options: ['Here you are.', 'Goodbye.', "I'm eight.", 'Good morning.'], explain: 'ยื่นของให้ พูดว่า Here you are. (นี่จ้ะ)' },
+  { prompt: 'A: Where is the cat?\nB: ___', options: ["It's under the table.", "It's red.", "It's Monday.", "It's three."], explain: 'Where = ที่ไหน ตอบตำแหน่ง เช่น under the table.' },
+  { prompt: 'A: What do you like?\nB: ___', options: ['I like mangoes.', "I'm fine.", 'Yes, I do.', "It's sunny."], explain: 'What do you like? = ชอบอะไร ตอบ I like ...' },
+  { prompt: 'A: Good night, Mom.\nB: ___', options: ['Good night.', 'Good morning.', 'Hello.', 'Thank you.'], explain: 'ก่อนนอน พูด Good night.' },
+];
+
+/** Classroom language and situations (คำสั่ง / สถานการณ์). */
+P2.CLASSROOM_ITEMS = [
+  { prompt: 'ครูพูดว่า "Stand up, please." นักเรียนต้องทำอย่างไร', options: ['ยืนขึ้น', 'นั่งลง', 'เปิดหนังสือ', 'ยกมือ'], explain: 'Stand up = ยืนขึ้น' },
+  { prompt: 'ครูพูดว่า "Sit down, please." นักเรียนต้องทำอย่างไร', options: ['นั่งลง', 'ยืนขึ้น', 'ปิดประตู', 'เข้าแถว'], explain: 'Sit down = นั่งลง' },
+  { prompt: 'ครูพูดว่า "Open your book." นักเรียนต้องทำอย่างไร', options: ['เปิดหนังสือ', 'ปิดหนังสือ', 'อ่านหนังสือ', 'เขียนชื่อ'], explain: 'Open = เปิด, book = หนังสือ' },
+  { prompt: 'ครูพูดว่า "Close your book." นักเรียนต้องทำอย่างไร', options: ['ปิดหนังสือ', 'เปิดหนังสือ', 'ยืนขึ้น', 'ฟังครู'], explain: 'Close = ปิด' },
+  { prompt: 'ครูพูดว่า "Be quiet, please." หมายความว่าอย่างไร', options: ['กรุณาเงียบ', 'กรุณาร้องเพลง', 'กรุณานั่งลง', 'กรุณาออกไป'], explain: 'Be quiet = เงียบ' },
+  { prompt: 'ครูพูดว่า "Raise your hand." นักเรียนต้องทำอย่างไร', options: ['ยกมือ', 'ปรบมือ', 'ล้างมือ', 'ยืนขึ้น'], explain: 'Raise your hand = ยกมือ' },
+  { prompt: 'ครูพูดว่า "Listen, please." นักเรียนต้องทำอย่างไร', options: ['ตั้งใจฟัง', 'เขียน', 'วาดรูป', 'วิ่ง'], explain: 'Listen = ฟัง' },
+  { prompt: 'ครูพูดว่า "Line up, please." นักเรียนต้องทำอย่างไร', options: ['เข้าแถว', 'นั่งลง', 'กลับบ้าน', 'ร้องเพลง'], explain: 'Line up = เข้าแถว' },
+  { prompt: 'ครูพูดว่า "Look at the board." นักเรียนต้องทำอย่างไร', options: ['มองที่กระดาน', 'เขียนบนกระดาน', 'ลบกระดาน', 'ปิดตา'], explain: 'Look at = มองดู, board = กระดาน' },
+  { prompt: 'ถ้าต้องการให้เพื่อนเปิดประตู จะพูดว่าอย่างไร', options: ['Open the door, please.', 'Close the door, please.', 'Sit down, please.', 'Stand up, please.'], explain: 'Open the door = เปิดประตู' },
+  { prompt: 'พบครูตอนเช้า ควรพูดว่าอย่างไร', options: ['Good morning, teacher.', 'Good night, teacher.', 'Goodbye, teacher.', 'Thank you, teacher.'], explain: 'Good morning = สวัสดีตอนเช้า' },
+  { prompt: 'ทำของเพื่อนตกพื้น ควรพูดว่าอย่างไร', options: ["I'm sorry.", 'Thank you.', 'Hello.', 'Good morning.'], explain: 'I\'m sorry = ขอโทษ' },
+  { prompt: 'เพื่อนให้ขนม ควรพูดว่าอย่างไร', options: ['Thank you.', "I'm sorry.", 'Goodbye.', 'Sit down.'], explain: 'Thank you = ขอบคุณ' },
+  { prompt: 'ก่อนกลับบ้าน บอกลาครู ควรพูดว่าอย่างไร', options: ['Goodbye, teacher.', 'Good morning, teacher.', 'Hello, teacher.', 'Nice to meet you.'], explain: 'Goodbye = ลาก่อน' },
+  { prompt: 'อยากเข้าห้องเรียนที่ครูกำลังสอน ควรพูดว่าอย่างไร', options: ['May I come in?', 'May I go out?', 'How are you?', 'What is this?'], explain: 'May I come in? = ขออนุญาตเข้าห้องค่ะ/ครับ' },
+  { prompt: 'อยากไปเข้าห้องน้ำ ควรพูดกับครูว่าอย่างไร', options: ['May I go to the toilet?', 'May I come in?', 'Good morning.', 'Here you are.'], explain: 'May I go to the toilet? = ขออนุญาตไปห้องน้ำ' },
+];
+
+/**
+ * Reading passages (การอ่าน). Short texts like the ones on P2 papers,
+ * each followed by 3 questions. Options: first = correct.
+ */
+P2.READING_PASSAGES = [
+  {
+    text: 'My name is Ploy. I am eight years old. I have a cat. Its name is Mali. Mali is white. Mali likes fish.',
+    questions: [
+      { prompt: 'How old is Ploy?', options: ['eight', 'seven', 'nine', 'ten'], explain: '"I am eight years old."' },
+      { prompt: 'What color is Mali?', options: ['white', 'black', 'brown', 'yellow'], explain: '"Mali is white."' },
+      { prompt: 'What does Mali like?', options: ['fish', 'milk', 'rice', 'bread'], explain: '"Mali likes fish."' },
+      { prompt: 'Mali คืออะไร', options: ['แมว', 'สุนัข', 'นก', 'ปลา'], explain: '"I have a cat. Its name is Mali." Mali เป็นแมว' },
+    ],
+  },
+  {
+    text: 'This is Tom. He is my brother. He can swim. He can ride a bike. He cannot sing. He likes bananas.',
+    questions: [
+      { prompt: 'Who is Tom?', options: ['my brother', 'my sister', 'my father', 'my teacher'], explain: '"He is my brother."' },
+      { prompt: 'Tom cannot ___.', options: ['sing', 'swim', 'ride a bike', 'eat'], explain: '"He cannot sing."' },
+      { prompt: 'What does Tom like?', options: ['bananas', 'apples', 'mangoes', 'cake'], explain: '"He likes bananas."' },
+    ],
+  },
+  {
+    text: 'Today is Monday. It is sunny. I go to school. I have a red bag. In my bag, there are two pencils and a book.',
+    questions: [
+      { prompt: 'What day is today?', options: ['Monday', 'Sunday', 'Friday', 'Tuesday'], explain: '"Today is Monday."' },
+      { prompt: 'How is the weather?', options: ['sunny', 'rainy', 'cloudy', 'cold'], explain: '"It is sunny."' },
+      { prompt: 'How many pencils are there?', options: ['two', 'one', 'three', 'four'], explain: '"there are two pencils"' },
+      { prompt: 'What color is the bag?', options: ['red', 'blue', 'green', 'pink'], explain: '"I have a red bag."' },
+    ],
+  },
+  {
+    text: 'Look at the farm. There are three cows and five ducks. The dog is under the tree. The bird is in the tree.',
+    questions: [
+      { prompt: 'How many ducks are there?', options: ['five', 'three', 'two', 'four'], explain: '"five ducks"' },
+      { prompt: 'Where is the dog?', options: ['under the tree', 'in the tree', 'on the tree', 'in the house'], explain: '"The dog is under the tree."' },
+      { prompt: 'Where is the bird?', options: ['in the tree', 'under the tree', 'on the cow', 'in the water'], explain: '"The bird is in the tree."' },
+    ],
+  },
+  {
+    text: 'I am Nok. There are four people in my family: my father, my mother, my sister and me. My sister is five. We like noodles.',
+    questions: [
+      { prompt: 'How many people are in the family?', options: ['four', 'three', 'five', 'two'], explain: '"There are four people in my family"' },
+      { prompt: 'How old is Nok\'s sister?', options: ['five', 'four', 'eight', 'seven'], explain: '"My sister is five."' },
+      { prompt: 'What do they like?', options: ['noodles', 'rice', 'cake', 'milk'], explain: '"We like noodles."' },
+    ],
+  },
+  {
+    text: 'It is cold today. Ben has a blue hat and a brown coat. He drinks hot milk. He is happy.',
+    questions: [
+      { prompt: 'How is the weather today?', options: ['cold', 'hot', 'sunny', 'rainy'], explain: '"It is cold today."' },
+      { prompt: 'What color is Ben\'s hat?', options: ['blue', 'brown', 'red', 'black'], explain: '"a blue hat"' },
+      { prompt: 'What does Ben drink?', options: ['milk', 'water', 'juice', 'tea'], explain: '"He drinks hot milk."' },
+    ],
+  },
+];
+
+</script>
+  <script>
+/**
+ * questionGenerators.js
+ * -----------------------------------------------------------------------------
+ * Turns the word and sentence banks into test questions.
+ *
+ * QUESTION MODEL (every generator returns this shape):
+ * {
+ *   key:          unique string, used to avoid duplicate questions in one test
+ *   topic:        topic id (see P2.TOPICS)
+ *   part:         'listening' | 'choice' | 'writing'
+ *   kind:         'choice'  -> pick one option (ก ข ค ง)
+ *                 'spell'   -> build a word with letter tiles
+ *   instructionTh Thai instruction line, as printed on a school paper
+ *   promptEn:     (optional) English text shown big
+ *   passage:      (optional) reading text
+ *   audio:        (optional) English text spoken by the device (listening)
+ *   picture:      (optional) display object, see "DISPLAY OBJECTS" below
+ *   options:      [{ display }]          (choice only)
+ *   correctIndex: index of right option  (choice only)
+ *   answer:       the word to build      (spell only)
+ *   template:     ['c', null, 't']       (spell only, null = blank)
+ *   tiles:        ['a', 'o', 'e']        (spell only, letters to tap)
+ *   explainTh:    Thai explanation shown in the review
+ * }
+ *
+ * DISPLAY OBJECTS (rendered by app.js):
+ *   { type: 'text',   value: 'cat' }
+ *   { type: 'emoji',  value: '🐱' }
+ *   { type: 'swatch', value: '#e53935' }
+ *   { type: 'count',  value: '🍎', n: 5 }
+ *   { type: 'scene',  subject: '🐱', object: 'box' | 'table', pos: 'in' | 'on' | 'under' | 'next to' }
+ * -----------------------------------------------------------------------------
+ */
+window.P2 = window.P2 || {};
+
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------------------
+  // Small helpers
+  // ---------------------------------------------------------------------------
+
+  /** Random integer in [min, max]. */
+  function randomInt(min, max) {
+    return min + Math.floor(Math.random() * (max - min + 1));
+  }
+
+  /** Random element of an array. */
+  function pickOne(list) {
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  /** New array, shuffled (Fisher–Yates). */
+  function shuffle(list) {
+    const copy = list.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  /** Pick `count` distinct elements from `list` that pass `isAllowed`. */
+  function pickDistinct(list, count, isAllowed) {
+    return shuffle(list.filter(isAllowed || (() => true))).slice(0, count);
+  }
+
+  const text = (value) => ({ type: 'text', value });
+  const emoji = (value) => ({ type: 'emoji', value });
+  const swatch = (value) => ({ type: 'swatch', value });
+
+  /**
+   * Builds a multiple-choice question: shuffles the options and records
+   * where the correct one ended up.
+   * @param {object} base        question fields (key, topic, instructionTh, ...)
+   * @param {object} correct     display object of the right answer
+   * @param {object[]} wrong     display objects of the distractors
+   */
+  function makeChoiceQuestion(base, correct, wrong) {
+    const options = shuffle([{ display: correct, isCorrect: true }]
+      .concat(wrong.map((display) => ({ display, isCorrect: false }))));
+    return Object.assign({ part: 'choice', kind: 'choice' }, base, {
+      options: options.map((o) => ({ display: o.display })),
+      correctIndex: options.findIndex((o) => o.isCorrect),
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Topic registry
+  // ---------------------------------------------------------------------------
+
+  const vocabTopicById = {};
+  P2.VOCABULARY_TOPICS.forEach((topic) => { vocabTopicById[topic.id] = topic; });
+
+  /** All selectable topics (vocabulary units + skills), shown in settings. */
+  P2.TOPICS = [
+    { id: 'alphabet', nameTh: 'ตัวอักษร A–Z (Alphabet)', semester: 1 },
+    { id: 'numbers', nameTh: 'ตัวเลขและการนับ (Numbers)', semester: 1 },
+  ].concat(
+    P2.VOCABULARY_TOPICS.map((t) => ({ id: t.id, nameTh: t.nameTh, semester: t.semester })),
+    [
+      { id: 'days', nameTh: 'วันในสัปดาห์ (Days)', semester: 2 },
+      { id: 'prepositions', nameTh: 'บอกตำแหน่ง in / on / under (Where?)', semester: 2 },
+      { id: 'grammar', nameTh: 'ไวยากรณ์และประโยค (Grammar)', semester: 0 },
+      { id: 'dialogue', nameTh: 'บทสนทนา (Conversation)', semester: 0 },
+      { id: 'classroom', nameTh: 'คำสั่งในห้องเรียน (Classroom language)', semester: 0 },
+      { id: 'reading', nameTh: 'การอ่าน (Reading)', semester: 0 },
+    ]
+  );
+
+  P2.topicName = function (topicId) {
+    const topic = P2.TOPICS.find((t) => t.id === topicId);
+    return topic ? topic.nameTh : topicId;
+  };
+
+  /** English words that appear in more than one topic (e.g. "orange"). */
+  const ambiguousWords = (function () {
+    const seen = {};
+    const twice = new Set();
+    P2.VOCABULARY_TOPICS.forEach((topic) => topic.words.forEach((word) => {
+      if (seen[word.en]) twice.add(word.en);
+      seen[word.en] = true;
+    }));
+    return twice;
+  })();
+
+  /** All real words in the app; spelling distractors must not be one of these. */
+  const allRealWords = new Set();
+  P2.VOCABULARY_TOPICS.forEach((t) => t.words.forEach((w) => allRealWords.add(w.en)));
+
+  // ---------------------------------------------------------------------------
+  // Vocabulary generators (work for every topic in vocabulary.js)
+  // ---------------------------------------------------------------------------
+
+  /** "ภาพนี้คืออะไร" – picture → English word. */
+  function pictureToWord(topicId) {
+    const topic = vocabTopicById[topicId];
+    const withPic = topic.words.filter((w) => w.pic);
+    if (withPic.length < 4) return null;
+    const word = pickOne(withPic);
+    const wrong = pickDistinct(topic.words, 3, (w) => w.en !== word.en);
+    return makeChoiceQuestion({
+      key: 'p2w:' + word.en, topic: topicId,
+      instructionTh: 'ภาพนี้ตรงกับคำใด',
+      picture: emoji(word.pic),
+      explainTh: `${word.pic} = ${word.en} (${word.th})`,
+    }, text(word.en), wrong.map((w) => text(w.en)));
+  }
+
+  /** "ข้อใดคือ dog" – English word → picture. */
+  function wordToPicture(topicId) {
+    const topic = vocabTopicById[topicId];
+    const withPic = topic.words.filter((w) => w.pic);
+    if (withPic.length < 4) return null;
+    const word = pickOne(withPic);
+    const wrong = pickDistinct(withPic, 3, (w) => w.en !== word.en);
+    return makeChoiceQuestion({
+      key: 'w2p:' + word.en, topic: topicId,
+      instructionTh: 'ข้อใดคือภาพของคำนี้',
+      promptEn: word.en,
+      explainTh: `${word.en} = ${word.th} ${word.pic}`,
+    }, emoji(word.pic), wrong.map((w) => emoji(w.pic)));
+  }
+
+  /** "แมว ภาษาอังกฤษคือข้อใด" – Thai → English. */
+  function thaiToEnglish(topicId) {
+    const topic = vocabTopicById[topicId];
+    const word = pickOne(topic.words);
+    const wrong = pickDistinct(topic.words, 3, (w) => w.en !== word.en);
+    return makeChoiceQuestion({
+      key: 't2e:' + word.en, topic: topicId,
+      instructionTh: `"${word.th}" ภาษาอังกฤษคือข้อใด`,
+      explainTh: `${word.th} = ${word.en}`,
+    }, text(word.en), wrong.map((w) => text(w.en)));
+  }
+
+  /** "cat แปลว่าอะไร" – English → Thai. */
+  function englishToThai(topicId) {
+    const topic = vocabTopicById[topicId];
+    const word = pickOne(topic.words);
+    const wrong = pickDistinct(topic.words, 3, (w) => w.en !== word.en && w.th !== word.th);
+    return makeChoiceQuestion({
+      key: 'e2t:' + word.en, topic: topicId,
+      instructionTh: 'คำนี้แปลว่าอะไร',
+      promptEn: word.en,
+      explainTh: `${word.en} = ${word.th}`,
+    }, text(word.th), wrong.map((w) => text(w.th)));
+  }
+
+  /**
+   * Creates plausible misspellings of a word, the way P2 papers do:
+   * swapped letters, wrong vowel, missing letter, doubled letter.
+   */
+  function misspellings(word) {
+    const vowels = ['a', 'e', 'i', 'o', 'u'];
+    const results = new Set();
+    for (let i = 1; i < word.length - 1; i++) {             // swap (not the first letter)
+      if (word[i] !== word[i + 1]) results.add(word.slice(0, i) + word[i + 1] + word[i] + word.slice(i + 2));
+    }
+    for (let i = 0; i < word.length; i++) {                 // wrong vowel
+      if (vowels.includes(word[i])) {
+        vowels.filter((v) => v !== word[i]).forEach((v) => results.add(word.slice(0, i) + v + word.slice(i + 1)));
+      }
+    }
+    for (let i = 1; i < word.length; i++) {                 // missing letter
+      results.add(word.slice(0, i) + word.slice(i + 1));
+    }
+    for (let i = 1; i < word.length; i++) {                 // doubled letter
+      if (!vowels.includes(word[i])) results.add(word.slice(0, i) + word[i] + word.slice(i));
+    }
+    return [...results].filter((w) => w !== word && w.length >= 2 && !allRealWords.has(w));
+  }
+
+  /** "ข้อใดสะกดถูกต้อง" – find the correct spelling. */
+  function spelling(topicId) {
+    const topic = vocabTopicById[topicId];
+    const candidates = topic.words.filter((w) => /^[a-z]{3,}$/.test(w.en));
+    if (!candidates.length) return null;
+    const word = pickOne(candidates);
+    const wrong = shuffle(misspellings(word.en)).slice(0, 3);
+    if (wrong.length < 3) return null;
+    return makeChoiceQuestion({
+      key: 'spl:' + word.en, topic: topicId,
+      instructionTh: 'ข้อใดสะกดถูกต้อง',
+      picture: word.pic ? emoji(word.pic) : null,
+      promptEn: word.pic ? null : `(${word.th})`,
+      explainTh: `สะกดถูกต้องคือ ${word.en} (${word.th})`,
+    }, text(word.en), wrong.map(text));
+  }
+
+  /** "c _ t ตัวอักษรที่หายไปคือข้อใด" – missing letter, multiple choice. */
+  function missingLetterChoice(topicId) {
+    const topic = vocabTopicById[topicId];
+    const candidates = topic.words.filter((w) => /^[a-z]{3,7}$/.test(w.en));
+    if (!candidates.length) return null;
+    const word = pickOne(candidates);
+    const index = randomInt(0, word.en.length - 1);
+    const letter = word.en[index];
+    const shown = word.en.split('').map((ch, i) => (i === index ? '_' : ch)).join(' ');
+    const alphabet = 'abcdefghijklmnoprstuwy'.split('');
+    const wrong = pickDistinct(alphabet, 3, (ch) => ch !== letter
+      && !allRealWords.has(word.en.slice(0, index) + ch + word.en.slice(index + 1)));
+    return makeChoiceQuestion({
+      key: 'mlc:' + word.en, topic: topicId,
+      instructionTh: 'ตัวอักษรที่หายไปคือข้อใด',
+      picture: word.pic ? emoji(word.pic) : null,
+      promptEn: shown,
+      explainTh: `${word.en} (${word.th}) ตัวที่หายไปคือ "${letter}"`,
+    }, text(letter), wrong.map(text));
+  }
+
+  /** "ข้อใดเป็นสัตว์" – choose the word that belongs to the category. */
+  function categoryMember(topicId) {
+    const topic = vocabTopicById[topicId];
+    const word = pickOne(topic.words.filter((w) => !ambiguousWords.has(w.en)));
+    const otherWords = [];
+    P2.VOCABULARY_TOPICS.filter((t) => t.id !== topicId).forEach((t) => {
+      t.words.forEach((w) => { if (!ambiguousWords.has(w.en)) otherWords.push(w); });
+    });
+    const wrong = pickDistinct(otherWords, 3);
+    return makeChoiceQuestion({
+      key: 'cat:' + word.en, topic: topicId,
+      instructionTh: `ข้อใดเป็น${topic.groupTh}`,
+      explainTh: `${word.en} (${word.th}) เป็น${topic.groupTh}`,
+    }, text(word.en), wrong.map((w) => text(w.en)));
+  }
+
+  /** "ข้อใดไม่เข้าพวก" – odd one out (3 from this topic, 1 from another). */
+  function oddOneOut(topicId) {
+    const topic = vocabTopicById[topicId];
+    if (topic.oddOneOut === false) return null;
+    const sameGroup = pickDistinct(topic.words, 3, (w) => !ambiguousWords.has(w.en));
+    const otherTopic = pickOne(P2.VOCABULARY_TOPICS.filter((t) => t.id !== topicId && t.oddOneOut !== false));
+    const odd = pickOne(otherTopic.words.filter((w) => !ambiguousWords.has(w.en)));
+    return makeChoiceQuestion({
+      key: 'odd:' + odd.en + ':' + topicId, topic: topicId,
+      instructionTh: 'ข้อใดไม่เข้าพวก',
+      explainTh: `${odd.en} (${odd.th}) ไม่ใช่${topic.groupTh} ส่วนข้ออื่นเป็น${topic.groupTh}`,
+    }, text(odd.en), sameGroup.map((w) => text(w.en)));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Colours
+  // ---------------------------------------------------------------------------
+
+  const colorWords = vocabTopicById.colors.words;
+
+  /** Colour swatch → colour word. */
+  function swatchToColorWord() {
+    const color = pickOne(colorWords);
+    const wrong = pickDistinct(colorWords, 3, (c) => c.en !== color.en);
+    return makeChoiceQuestion({
+      key: 's2c:' + color.en, topic: 'colors',
+      instructionTh: 'สีนี้คือสีอะไร',
+      picture: swatch(color.swatch),
+      explainTh: `${color.en} = ${color.th}`,
+    }, text(color.en), wrong.map((c) => text(c.en)));
+  }
+
+  /** Colour word → swatch. */
+  function colorWordToSwatch() {
+    const color = pickOne(colorWords);
+    const wrong = pickDistinct(colorWords, 3, (c) => c.en !== color.en);
+    return makeChoiceQuestion({
+      key: 'c2s:' + color.en, topic: 'colors',
+      instructionTh: 'ข้อใดคือสีนี้',
+      promptEn: color.en,
+      explainTh: `${color.en} = ${color.th}`,
+    }, swatch(color.swatch), wrong.map((c) => swatch(c.swatch)));
+  }
+
+  /** "What color is the banana?" */
+  function colorOfThing() {
+    const thing = pickOne(P2.COLORED_THINGS);
+    const wrong = pickDistinct(colorWords, 3, (c) => c.en !== thing.color);
+    const colorTh = colorWords.find((c) => c.en === thing.color).th;
+    return makeChoiceQuestion({
+      key: 'col:' + thing.en, topic: 'colors',
+      instructionTh: 'ดูภาพแล้วตอบคำถาม',
+      picture: emoji(thing.pic),
+      promptEn: `What color is the ${thing.en}?`,
+      explainTh: `The ${thing.en} is ${thing.color}. (${colorTh})`,
+    }, text(`It is ${thing.color}.`), wrong.map((c) => text(`It is ${c.en}.`)));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Numbers and counting
+  // ---------------------------------------------------------------------------
+
+  /** Pairs that Thai children often mix up (thirteen / thirty ...). */
+  const confusingNumbers = { 13: 30, 14: 40, 15: 50, 16: 60, 17: 70, 18: 80, 19: 90, 30: 13, 40: 14, 50: 15, 60: 16, 70: 17, 80: 18, 90: 19, 12: 20, 20: 12 };
+
+  /**
+   * Distractor numbers close to the answer, including the classic
+   * confusion (thirteen / thirty). `exclude` = values that must not appear.
+   */
+  function numberDistractors(number, exclude) {
+    const banned = new Set([number.value].concat(exclude || []));
+    const wrong = [];
+    const twin = confusingNumbers[number.value];
+    if (twin && !banned.has(twin)) {
+      wrong.push(P2.NUMBERS.find((n) => n.value === twin));
+      banned.add(twin);
+    }
+    const byDistance = shuffle(P2.NUMBERS.filter((n) => !banned.has(n.value)))
+      .sort((a, b) => Math.abs(a.value - number.value) - Math.abs(b.value - number.value));
+    return wrong.concat(shuffle(byDistance.slice(0, 5))).slice(0, 3);
+  }
+
+  function digitToWord() {
+    const number = pickOne(P2.NUMBERS);
+    return makeChoiceQuestion({
+      key: 'd2w:' + number.value, topic: 'numbers',
+      instructionTh: 'ตัวเลขนี้อ่านว่าอะไร',
+      promptEn: String(number.value),
+      explainTh: `${number.value} = ${number.en}`,
+    }, text(number.en), numberDistractors(number).map((n) => text(n.en)));
+  }
+
+  function wordToDigit() {
+    const number = pickOne(P2.NUMBERS);
+    return makeChoiceQuestion({
+      key: 'w2d:' + number.value, topic: 'numbers',
+      instructionTh: 'คำนี้คือตัวเลขใด',
+      promptEn: number.en,
+      explainTh: `${number.en} = ${number.value}`,
+    }, text(String(number.value)), numberDistractors(number).map((n) => text(String(n.value))));
+  }
+
+  /** Things that are easy to count, with their plural form. */
+  const countables = [
+    { pic: '🍎', plural: 'apples' }, { pic: '🐱', plural: 'cats' }, { pic: '🐶', plural: 'dogs' },
+    { pic: '🐦', plural: 'birds' }, { pic: '🦆', plural: 'ducks' }, { pic: '🍌', plural: 'bananas' },
+    { pic: '⚽', plural: 'balls' }, { pic: '✏️', plural: 'pencils' }, { pic: '⭐', plural: 'stars' },
+    { pic: '🎈', plural: 'balloons' }, { pic: '🚗', plural: 'cars' }, { pic: '🥚', plural: 'eggs' },
+    { pic: '🐟', plural: 'fish' }, { pic: '📕', plural: 'books' },
+  ];
+
+  /** "How many apples are there?" */
+  function counting() {
+    const thing = pickOne(countables);
+    const count = randomInt(2, 10);
+    const number = P2.NUMBERS.find((n) => n.value === count);
+    const wrong = pickDistinct(P2.NUMBERS.filter((n) => n.value <= 12), 3, (n) => n.value !== count && Math.abs(n.value - count) <= 3);
+    return makeChoiceQuestion({
+      key: 'cnt:' + thing.plural, topic: 'numbers',
+      instructionTh: 'นับแล้วตอบคำถาม',
+      picture: { type: 'count', value: thing.pic, n: count },
+      promptEn: `How many ${thing.plural} are there?`,
+      explainTh: `มี ${count} = ${number.en}`,
+    }, text(number.en), wrong.map((n) => text(n.en)));
+  }
+
+  /** "one, two, three, ___" – what comes next. */
+  function numberSequence() {
+    const start = randomInt(1, 16);
+    const seq = P2.NUMBERS.filter((n) => n.value >= start && n.value < start + 4);
+    const answer = seq[3];
+    const wrong = numberDistractors(answer, seq.slice(0, 3).map((n) => n.value));
+    return makeChoiceQuestion({
+      key: 'seq:' + start, topic: 'numbers',
+      instructionTh: 'ตัวเลขถัดไปคือข้อใด',
+      promptEn: seq.slice(0, 3).map((n) => n.en).join(', ') + ', ___',
+      explainTh: `${seq.map((n) => n.value).join(', ')} → ${answer.en}`,
+    }, text(answer.en), wrong.map((n) => text(n.en)));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Days of the week
+  // ---------------------------------------------------------------------------
+
+  function dayAfter() {
+    const i = randomInt(0, 6);
+    const answer = P2.DAYS[(i + 1) % 7];
+    const wrong = pickDistinct(P2.DAYS, 3, (d) => d !== answer && d !== P2.DAYS[i]);
+    return makeChoiceQuestion({
+      key: 'dya:' + i, topic: 'days',
+      instructionTh: 'วันถัดไปคือวันอะไร',
+      promptEn: `${P2.DAYS[i].en} → ___`,
+      explainTh: `หลัง ${P2.DAYS[i].en} คือ ${answer.en} (${answer.th})`,
+    }, text(answer.en), wrong.map((d) => text(d.en)));
+  }
+
+  function dayThaiToEnglish() {
+    const day = pickOne(P2.DAYS);
+    const wrong = pickDistinct(P2.DAYS, 3, (d) => d !== day);
+    return makeChoiceQuestion({
+      key: 'dyt:' + day.en, topic: 'days',
+      instructionTh: `"${day.th}" ภาษาอังกฤษคือข้อใด`,
+      explainTh: `${day.th} = ${day.en}`,
+    }, text(day.en), wrong.map((d) => text(d.en)));
+  }
+
+  function daySpelling() {
+    const day = pickOne(P2.DAYS);
+    const wrong = shuffle(misspellings(day.en.toLowerCase()))
+      .slice(0, 3).map((w) => w[0].toUpperCase() + w.slice(1));
+    return makeChoiceQuestion({
+      key: 'dys:' + day.en, topic: 'days',
+      instructionTh: `"${day.th}" สะกดอย่างไร`,
+      explainTh: `${day.th} = ${day.en} (ขึ้นต้นด้วยตัวพิมพ์ใหญ่เสมอ)`,
+    }, text(day.en), wrong.map(text));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Alphabet
+  // ---------------------------------------------------------------------------
+
+  const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+  /** Letters children typically confuse in lowercase. */
+  const lookAlikes = { B: ['d', 'p', 'q'], D: ['b', 'p', 'q'], P: ['q', 'b', 'd'], Q: ['p', 'g', 'd'], M: ['n', 'w', 'u'], N: ['m', 'h', 'u'], W: ['m', 'v', 'u'], G: ['q', 'j', 'y'], H: ['n', 'k', 'b'] };
+
+  function capitalToSmall() {
+    const letter = pickOne(LETTERS);
+    const small = letter.toLowerCase();
+    const wrong = (lookAlikes[letter] || pickDistinct(LETTERS, 3, (l) => l !== letter).map((l) => l.toLowerCase())).slice(0, 3);
+    return makeChoiceQuestion({
+      key: 'cap:' + letter, topic: 'alphabet',
+      instructionTh: 'ตัวพิมพ์เล็กของตัวอักษรนี้คือข้อใด',
+      promptEn: letter,
+      explainTh: `${letter} ตัวพิมพ์เล็กคือ ${small}`,
+    }, text(small), wrong.map(text));
+  }
+
+  function letterAfter() {
+    const i = randomInt(0, LETTERS.length - 4);
+    const answer = LETTERS[i + 3];
+    const shown = LETTERS.slice(i, i + 3);
+    const nearby = LETTERS.slice(Math.max(0, i - 2), i + 8);
+    const wrong = pickDistinct(nearby, 3, (l) => l !== answer && !shown.includes(l));
+    return makeChoiceQuestion({
+      key: 'lta:' + i, topic: 'alphabet',
+      instructionTh: 'ตัวอักษรถัดไปคือข้อใด',
+      promptEn: `${LETTERS[i]}  ${LETTERS[i + 1]}  ${LETTERS[i + 2]}  ___`,
+      explainTh: `${LETTERS.slice(i, i + 4).join(' ')}`,
+    }, text(answer), wrong.map(text));
+  }
+
+  /** "คำใดขึ้นต้นด้วยตัว b" – beginning letter. */
+  function beginningLetter() {
+    const words = [];
+    P2.VOCABULARY_TOPICS.forEach((t) => t.words.forEach((w) => { if (w.pic && /^[a-z]+$/.test(w.en)) words.push(w); }));
+    const word = pickOne(words);
+    const first = word.en[0];
+    const wrong = pickDistinct(words, 3, (w) => w.en[0] !== first);
+    return makeChoiceQuestion({
+      key: 'beg:' + word.en, topic: 'alphabet',
+      instructionTh: `ภาพใดเป็นคำที่ขึ้นต้นด้วยตัว "${first}"`,
+      explainTh: `${word.pic} ${word.en} ขึ้นต้นด้วยตัว ${first}`,
+    }, emoji(word.pic), wrong.map((w) => emoji(w.pic)));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Prepositions (in / on / under / next to)
+  // ---------------------------------------------------------------------------
+
+  const sceneSubjects = [
+    { pic: '🐱', en: 'cat' }, { pic: '🐶', en: 'dog' }, { pic: '⚽', en: 'ball' },
+    { pic: '🐰', en: 'rabbit' }, { pic: '🧸', en: 'teddy bear' }, { pic: '🐦', en: 'bird' },
+  ];
+
+  /** Positions that can be drawn for each object. */
+  const sceneLayouts = { box: ['in', 'on', 'next to'], table: ['on', 'under', 'next to'] };
+
+  function makeScene(subject, object, pos) {
+    return { type: 'scene', subject: subject.pic, object, pos };
+  }
+
+  function sceneSentence(subject, object, pos) {
+    return `The ${subject.en} is ${pos} the ${object}.`;
+  }
+
+  /** Picture → "It is under the table." */
+  function whereIsIt() {
+    const subject = pickOne(sceneSubjects);
+    const object = pickOne(['box', 'table']);
+    const pos = pickOne(sceneLayouts[object]);
+    // Four answer phrases; for the table "in the table" makes no sense,
+    // so "in the box" is used as the fourth choice there.
+    const phrases = ['in', 'on', 'under', 'next to'].map((p) =>
+      (object === 'table' && p === 'in') ? 'in the box' : `${p} the ${object}`);
+    const correctPhrase = `${pos} the ${object}`;
+    const wrong = phrases.filter((p) => p !== correctPhrase);
+    return makeChoiceQuestion({
+      key: 'whr:' + subject.en + object + pos, topic: 'prepositions',
+      instructionTh: 'ดูภาพแล้วตอบคำถาม',
+      picture: makeScene(subject, object, pos),
+      promptEn: `Where is the ${subject.en}?`,
+      explainTh: `${sceneSentence(subject, object, pos)} (${pos} = ${thaiPosition(pos)})`,
+    }, text(`It is ${correctPhrase}.`), wrong.map((p) => text(`It is ${p}.`)));
+  }
+
+  function thaiPosition(pos) {
+    return { in: 'ข้างใน', on: 'ข้างบน', under: 'ข้างใต้', 'next to': 'ข้าง ๆ' }[pos];
+  }
+
+  /** Every drawable (object, position) pair, used for picture options. */
+  function allScenePairs() {
+    const pairs = [];
+    Object.keys(sceneLayouts).forEach((object) => sceneLayouts[object].forEach((pos) => pairs.push({ object, pos })));
+    return pairs;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Hand-written banks (grammar, dialogue, classroom, reading)
+  // ---------------------------------------------------------------------------
+
+  /** Converts a bank item (first option = correct) into a question. */
+  function fromBankItem(item, topic, keyPrefix, index, extra) {
+    return makeChoiceQuestion(Object.assign({
+      key: keyPrefix + index, topic,
+      instructionTh: item.prompt.match(/[ก-๙]/) && !item.prompt.includes('___') ? item.prompt : 'เลือกคำตอบที่ถูกต้อง',
+      promptEn: item.prompt.match(/[ก-๙]/) && !item.prompt.includes('___') ? null : item.prompt,
+      explainTh: item.explain,
+    }, extra || {}), text(item.options[0]), item.options.slice(1).map(text));
+  }
+
+  function grammarItem() {
+    const i = randomInt(0, P2.GRAMMAR_ITEMS.length - 1);
+    return fromBankItem(P2.GRAMMAR_ITEMS[i], 'grammar', 'gra:', i);
+  }
+
+  function dialogueItem() {
+    const i = randomInt(0, P2.DIALOGUE_ITEMS.length - 1);
+    return fromBankItem(P2.DIALOGUE_ITEMS[i], 'dialogue', 'dia:', i, { instructionTh: 'เลือกคำตอบที่เหมาะสมกับบทสนทนา' });
+  }
+
+  function classroomItem() {
+    const i = randomInt(0, P2.CLASSROOM_ITEMS.length - 1);
+    return fromBankItem(P2.CLASSROOM_ITEMS[i], 'classroom', 'cls:', i);
+  }
+
+  /**
+   * A reading passage with `count` questions. Returns an ARRAY of questions
+   * (all share the same passage), unlike the other generators.
+   */
+  P2.readingSet = function (count, passageId) {
+    const p = passageId != null ? passageId : randomInt(0, P2.READING_PASSAGES.length - 1);
+    const passage = P2.READING_PASSAGES[p];
+    return shuffle(passage.questions.map((q, i) => ({ q, i }))).slice(0, count || 3)
+      .sort((a, b) => a.i - b.i)
+      .map(({ q, i }) => fromBankItem(q, 'reading', `rd${p}:`, i, {
+        instructionTh: 'อ่านเรื่องแล้วตอบคำถาม',
+        passage: passage.text,
+        passageId: p,
+      }));
+  };
+
+  // ---------------------------------------------------------------------------
+  // Listening generators (part: 'listening')
+  // ---------------------------------------------------------------------------
+
+  function asListening(question, audio) {
+    question.part = 'listening';
+    question.audio = audio;
+    question.instructionTh = 'ฟังเสียงแล้วเลือกคำตอบที่ถูกต้อง';
+    question.promptEn = null;
+    return question;
+  }
+
+  /** Hear a word → choose the picture. */
+  function listenWord(topicId) {
+    const topic = vocabTopicById[topicId];
+    const withPic = topic.words.filter((w) => w.pic);
+    if (withPic.length < 4) return null;
+    const word = pickOne(withPic);
+    const wrong = pickDistinct(withPic, 3, (w) => w.en !== word.en);
+    return asListening(makeChoiceQuestion({
+      key: 'lw:' + word.en, topic: topicId,
+      explainTh: `ได้ยิน "${word.en}" = ${word.th} ${word.pic}`,
+    }, emoji(word.pic), wrong.map((w) => emoji(w.pic))), word.en);
+  }
+
+  /** Hear a number → choose the digits. */
+  function listenNumber() {
+    const number = pickOne(P2.NUMBERS);
+    return asListening(makeChoiceQuestion({
+      key: 'ln:' + number.value, topic: 'numbers',
+      explainTh: `ได้ยิน "${number.en}" = ${number.value}`,
+    }, text(String(number.value)), numberDistractors(number).map((n) => text(String(n.value)))), number.en);
+  }
+
+  /** Hear a colour → choose the swatch. */
+  function listenColor() {
+    const color = pickOne(colorWords);
+    const wrong = pickDistinct(colorWords, 3, (c) => c.en !== color.en);
+    return asListening(makeChoiceQuestion({
+      key: 'lc:' + color.en, topic: 'colors',
+      explainTh: `ได้ยิน "${color.en}" = ${color.th}`,
+    }, swatch(color.swatch), wrong.map((c) => swatch(c.swatch))), color.en);
+  }
+
+  /** Hear "The cat is under the table." → choose the picture. */
+  function listenWhere() {
+    const subject = pickOne(sceneSubjects);
+    const pairs = shuffle(allScenePairs());
+    const answer = pairs[0];
+    const wrong = pairs.slice(1, 4);
+    const sentence = sceneSentence(subject, answer.object, answer.pos);
+    return asListening(makeChoiceQuestion({
+      key: 'lp:' + subject.en, topic: 'prepositions',
+      explainTh: `ได้ยิน "${sentence}"`,
+    }, makeScene(subject, answer.object, answer.pos), wrong.map((p) => makeScene(subject, p.object, p.pos))), sentence);
+  }
+
+  /** Hear "I can swim." → choose the picture. */
+  function listenAction() {
+    const actions = vocabTopicById.actions.words.filter((w) => w.pic);
+    const word = pickOne(actions);
+    const wrong = pickDistinct(actions, 3, (w) => w.en !== word.en);
+    return asListening(makeChoiceQuestion({
+      key: 'la:' + word.en, topic: 'actions',
+      explainTh: `ได้ยิน "I can ${word.en}." = ฉัน${word.th}ได้`,
+    }, emoji(word.pic), wrong.map((w) => emoji(w.pic))), `I can ${word.en}.`);
+  }
+
+  /** Hear a day → choose the written day. */
+  function listenDay() {
+    const day = pickOne(P2.DAYS);
+    const wrong = pickDistinct(P2.DAYS, 3, (d) => d !== day);
+    return asListening(makeChoiceQuestion({
+      key: 'ld:' + day.en, topic: 'days',
+      explainTh: `ได้ยิน "${day.en}" = ${day.th}`,
+    }, text(day.en), wrong.map((d) => text(d.en))), `Today is ${day.en}.`);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Writing generators (part: 'writing', kind: 'spell')
+  // ---------------------------------------------------------------------------
+
+  /** Words that can be spelled with tiles (letters only, 3-8 long). */
+  function spellableWords(topicId) {
+    const topic = vocabTopicById[topicId];
+    if (!topic) return [];
+    return topic.words.filter((w) => /^[a-z]{3,8}$/.test(w.en));
+  }
+
+  /** "เติมตัวอักษรที่หายไป" – fill in 1-2 missing letters with tiles. */
+  function fillMissingLetters(topicId) {
+    const words = spellableWords(topicId);
+    if (!words.length) return null;
+    const word = pickOne(words);
+    const blanks = word.en.length <= 4 ? 1 : 2;
+    const blankIndexes = shuffle(word.en.split('').map((_, i) => i)).slice(0, blanks).sort((a, b) => a - b);
+    const missing = blankIndexes.map((i) => word.en[i]);
+    const decoys = pickDistinct('aeiouabcdeghlmnoprst'.split(''), 6, (ch) => !missing.includes(ch))
+      .filter((ch, i, arr) => arr.indexOf(ch) === i).slice(0, 4 - blanks + 1);
+    return {
+      key: 'fml:' + word.en, topic: topicId, part: 'writing', kind: 'spell',
+      instructionTh: 'เติมตัวอักษรที่หายไปให้ถูกต้อง',
+      picture: word.pic ? emoji(word.pic) : (word.swatch ? swatch(word.swatch) : null),
+      promptEn: word.pic || word.swatch ? null : `(${word.th})`,
+      answer: word.en,
+      template: word.en.split('').map((ch, i) => (blankIndexes.includes(i) ? null : ch)),
+      tiles: shuffle(missing.concat(decoys)),
+      explainTh: `${word.en} (${word.th})`,
+    };
+  }
+
+  /** "เรียงตัวอักษรให้เป็นคำ" – unscramble all letters of the word. */
+  function unscrambleWord(topicId) {
+    const words = spellableWords(topicId).filter((w) => w.pic && w.en.length <= 6);
+    if (!words.length) return null;
+    const word = pickOne(words);
+    let tiles = shuffle(word.en.split(''));
+    if (tiles.join('') === word.en) tiles = tiles.reverse();
+    return {
+      key: 'uns:' + word.en, topic: topicId, part: 'writing', kind: 'spell',
+      instructionTh: 'เรียงตัวอักษรให้เป็นคำที่ถูกต้องตามภาพ',
+      picture: emoji(word.pic),
+      answer: word.en,
+      template: word.en.split('').map(() => null),
+      tiles,
+      explainTh: `${word.pic} = ${word.en} (${word.th})`,
+    };
+  }
+
+  /** Writing for numbers: spell the number word. */
+  function spellNumber() {
+    const number = pickOne(P2.NUMBERS.filter((n) => n.value <= 12));
+    const word = number.en;
+    const blankIndexes = shuffle(word.split('').map((_, i) => i)).slice(0, word.length <= 4 ? 1 : 2);
+    const missing = blankIndexes.map((i) => word[i]);
+    const decoys = pickDistinct('aeiourstnvxw'.split(''), 3, (ch) => !missing.includes(ch));
+    return {
+      key: 'spn:' + word, topic: 'numbers', part: 'writing', kind: 'spell',
+      instructionTh: 'เติมตัวอักษรให้เป็นคำของตัวเลข',
+      promptEn: String(number.value),
+      answer: word,
+      template: word.split('').map((ch, i) => (blankIndexes.includes(i) ? null : ch)),
+      tiles: shuffle(missing.concat(decoys)),
+      explainTh: `${number.value} = ${word}`,
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Recipes: which generators belong to which topic and part
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Returns the list of generator functions for one topic and part.
+   * Each function returns a question (or null when it cannot make one).
+   */
+  P2.recipesFor = function (topicId, part) {
+    const isVocab = !!vocabTopicById[topicId];
+    const recipes = [];
+    const add = (fn) => recipes.push(fn);
+
+    if (part === 'choice') {
+      if (topicId === 'colors') {
+        [swatchToColorWord, colorWordToSwatch, colorOfThing, thaiToEnglish.bind(null, 'colors'), spelling.bind(null, 'colors')].forEach(add);
+      } else if (isVocab) {
+        [pictureToWord, wordToPicture, thaiToEnglish, englishToThai, spelling, missingLetterChoice, categoryMember, oddOneOut]
+          .forEach((fn) => add(fn.bind(null, topicId)));
+      }
+      if (topicId === 'numbers') [digitToWord, wordToDigit, counting, counting, numberSequence].forEach(add);
+      if (topicId === 'days') [dayAfter, dayThaiToEnglish, daySpelling].forEach(add);
+      if (topicId === 'alphabet') [capitalToSmall, letterAfter, beginningLetter].forEach(add);
+      if (topicId === 'prepositions') [whereIsIt, whereIsIt].forEach(add);
+      if (topicId === 'grammar') [grammarItem, grammarItem, grammarItem].forEach(add);
+      if (topicId === 'dialogue') [dialogueItem, dialogueItem].forEach(add);
+      if (topicId === 'classroom') [classroomItem, classroomItem].forEach(add);
+    }
+
+    if (part === 'listening') {
+      if (isVocab && topicId !== 'colors' && topicId !== 'actions') add(listenWord.bind(null, topicId));
+      if (topicId === 'colors') add(listenColor);
+      if (topicId === 'actions') add(listenAction);
+      if (topicId === 'numbers') add(listenNumber);
+      if (topicId === 'prepositions') add(listenWhere);
+      if (topicId === 'days') add(listenDay);
+    }
+
+    if (part === 'writing') {
+      if (isVocab && topicId !== 'colors') {
+        add(fillMissingLetters.bind(null, topicId));
+        add(unscrambleWord.bind(null, topicId));
+      }
+      if (topicId === 'colors') add(fillMissingLetters.bind(null, 'colors'));
+      if (topicId === 'numbers') add(spellNumber);
+    }
+    return recipes;
+  };
+
+  // Expose helpers that the exam builder needs.
+  P2.util = { shuffle, pickOne, randomInt };
+})();
+
+</script>
+  <script>
+/**
+ * examBuilder.js
+ * -----------------------------------------------------------------------------
+ * Assembles questions into a full test paper.
+ *
+ * Mock midterm layout (modelled on Thai P2 school papers):
+ *   ตอนที่ 1  การฟัง        – listening, the teacher (device) reads each item twice
+ *   ตอนที่ 2  เลือกคำตอบ    – multiple choice ก ข ค ง (vocabulary, grammar,
+ *                              conversation, classroom language, reading)
+ *   ตอนที่ 3  การเขียน      – fill in missing letters / put letters in order
+ *
+ * Full paper: 5 + 20 + 10 = 35 points, 50 minutes.
+ * Short paper: 3 + 12 + 5 = 20 points, 25 minutes.
+ * -----------------------------------------------------------------------------
+ */
+window.P2 = window.P2 || {};
+
+(function () {
+  'use strict';
+
+  const { shuffle } = P2.util;
+
+  P2.EXAM_LAYOUTS = {
+    full: { listening: 5, choice: 20, writing: 10, minutes: 50, readingQuestions: 3 },
+    short: { listening: 3, choice: 12, writing: 5, minutes: 25, readingQuestions: 2 },
+  };
+
+  P2.PART_INFO = {
+    listening: {
+      titleTh: 'ตอนที่ 1 การฟัง (Listening)',
+      instructionTh: 'ฟังเสียงแล้วเลือกคำตอบที่ถูกต้อง แต่ละข้อฟังได้ 2 ครั้ง',
+    },
+    choice: {
+      titleTh: 'ตอนที่ 2 เลือกคำตอบที่ถูกต้อง (Multiple choice)',
+      instructionTh: 'จงเลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว',
+    },
+    writing: {
+      titleTh: 'ตอนที่ 3 การเขียน (Writing)',
+      instructionTh: 'เติมตัวอักษรหรือเรียงตัวอักษรให้เป็นคำที่ถูกต้อง',
+    },
+  };
+
+  /** Order of topics inside Part 2, so the paper reads like a real one. */
+  const CHOICE_SECTION_ORDER = [
+    'alphabet', 'numbers', 'colors', 'shapes', 'animals', 'school', 'body', 'family',
+    'fruits', 'food', 'toys', 'clothes', 'weather', 'actions', 'feelings', 'days',
+    'prepositions', 'grammar', 'classroom', 'dialogue', 'reading',
+  ];
+
+  /**
+   * Draws `count` questions for one part from the selected topics.
+   * Topics are visited round-robin so every unit appears; inside a topic a
+   * random generator is used. Duplicate keys are skipped.
+   */
+  function drawQuestions(topicIds, part, count, usedKeys) {
+    const pools = shuffle(topicIds)
+      .map((topicId) => ({ topicId, recipes: P2.recipesFor(topicId, part) }))
+      .filter((pool) => pool.recipes.length > 0);
+    const questions = [];
+    if (!pools.length) return questions;
+
+    let attempts = 0;
+    let poolIndex = 0;
+    while (questions.length < count && attempts < count * 40) {
+      attempts++;
+      const pool = pools[poolIndex % pools.length];
+      poolIndex++;
+      const recipe = P2.util.pickOne(pool.recipes);
+      const question = recipe();
+      if (!question || usedKeys.has(question.key)) continue;
+      usedKeys.add(question.key);
+      questions.push(question);
+    }
+    return questions;
+  }
+
+  /**
+   * Builds a complete mock exam.
+   * @param {object} options
+   * @param {string[]} options.topicIds  topics the school test covers
+   * @param {'full'|'short'} options.length
+   * @param {number} options.semester    1 or 2 (only used for the title)
+   */
+  P2.buildMockExam = function ({ topicIds, length, semester }) {
+    const layout = P2.EXAM_LAYOUTS[length] || P2.EXAM_LAYOUTS.full;
+    const usedKeys = new Set();
+
+    const listening = drawQuestions(topicIds, 'listening', layout.listening, usedKeys);
+
+    // Part 2: reading passage last (if selected), the rest from the other topics.
+    const includeReading = topicIds.includes('reading');
+    const reading = includeReading ? P2.readingSet(layout.readingQuestions) : [];
+    const otherTopics = topicIds.filter((id) => id !== 'reading');
+    const choice = drawQuestions(otherTopics, 'choice', layout.choice - reading.length, usedKeys)
+      .sort((a, b) => CHOICE_SECTION_ORDER.indexOf(a.topic) - CHOICE_SECTION_ORDER.indexOf(b.topic))
+      .concat(reading);
+
+    const writing = drawQuestions(topicIds, 'writing', layout.writing, usedKeys);
+
+    const questions = listening.concat(choice, writing);
+    questions.forEach((q, i) => { q.number = i + 1; });
+
+    return {
+      mode: 'exam',
+      titleTh: `แบบทดสอบกลางภาคเรียนที่ ${semester} วิชาภาษาอังกฤษ`,
+      subtitleTh: 'ชั้นประถมศึกษาปีที่ 2',
+      minutes: layout.minutes,
+      questions,
+      createdAt: Date.now(),
+    };
+  };
+
+  /**
+   * Builds a practice set for one topic: mixed listening, choice and writing
+   * items, with instant feedback in the UI.
+   */
+  P2.buildPractice = function (topicId, count) {
+    const usedKeys = new Set();
+    let questions;
+    if (topicId === 'reading') {
+      // Three different passages, all of their questions.
+      const passageIds = shuffle(P2.READING_PASSAGES.map((_, i) => i)).slice(0, 3);
+      questions = [];
+      passageIds.forEach((id) => { questions = questions.concat(P2.readingSet(99, id)); });
+    } else {
+      const total = count || 10;
+      const listening = drawQuestions([topicId], 'listening', 2, usedKeys);
+      const writing = drawQuestions([topicId], 'writing', 2, usedKeys);
+      const choice = drawQuestions([topicId], 'choice', total - listening.length - writing.length, usedKeys);
+      questions = shuffle(choice.concat(listening, writing));
+    }
+    questions.forEach((q, i) => { q.number = i + 1; });
+    return {
+      mode: 'practice',
+      titleTh: 'ฝึกทำข้อสอบ: ' + P2.topicName(topicId),
+      subtitleTh: 'ตอบแล้วรู้ผลทันที',
+      minutes: 0,
+      questions,
+      createdAt: Date.now(),
+    };
+  };
+
+  /** Default topic selection per semester (what the midterm usually covers). */
+  P2.defaultTopicsForSemester = function (semester) {
+    const skills = ['grammar', 'dialogue', 'classroom', 'reading'];
+    if (semester === 1) {
+      return ['alphabet', 'numbers', 'colors', 'shapes', 'animals', 'school', 'body', 'family'].concat(skills);
+    }
+    return ['numbers', 'animals', 'fruits', 'food', 'toys', 'clothes', 'weather', 'actions', 'feelings', 'days', 'prepositions'].concat(skills);
+  };
+
+  /**
+   * Thai school grade (เกรด) from a percentage, using the common
+   * 8-level scale: 80+ = 4, 75 = 3.5, 70 = 3, 65 = 2.5, 60 = 2, 55 = 1.5, 50 = 1.
+   */
+  P2.thaiGrade = function (percent) {
+    const scale = [[80, '4'], [75, '3.5'], [70, '3'], [65, '2.5'], [60, '2'], [55, '1.5'], [50, '1']];
+    const hit = scale.find(([min]) => percent >= min);
+    return hit ? hit[1] : '0';
+  };
+
+  /** True if the given answer to the question is correct. */
+  P2.isCorrect = function (question, answer) {
+    if (answer == null) return false;
+    if (question.kind === 'spell') return answer === question.answer;
+    return answer === question.correctIndex;
+  };
+})();
+
+</script>
+  <script>
+/**
+ * speech.js
+ * -----------------------------------------------------------------------------
+ * Read-aloud for the listening part, using the browser's built-in
+ * text-to-speech (works offline on most phones and tablets).
+ * Also plays short "correct / wrong" sounds in practice mode.
+ * -----------------------------------------------------------------------------
+ */
+window.P2 = window.P2 || {};
+
+P2.speech = (function () {
+  'use strict';
+
+  const synth = window.speechSynthesis || null;
+  let englishVoice = null;
+
+  /** Prefer a natural English voice (US/UK) when the device has one. */
+  function chooseVoice() {
+    if (!synth) return;
+    const voices = synth.getVoices();
+    const preferred = ['en-US', 'en-GB', 'en-AU', 'en'];
+    for (const lang of preferred) {
+      const voice = voices.find((v) => v.lang && v.lang.replace('_', '-').startsWith(lang));
+      if (voice) { englishVoice = voice; return; }
+    }
+  }
+
+  if (synth) {
+    chooseVoice();
+    synth.onvoiceschanged = chooseVoice;
+  }
+
+  /**
+   * Speaks English text slowly, as a teacher would for P2 children.
+   * @param {string} text
+   * @param {function} [onEnd] called when speaking has finished
+   */
+  function speak(text, onEnd) {
+    if (!synth || !text) { if (onEnd) onEnd(); return; }
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    if (englishVoice) utterance.voice = englishVoice;
+    utterance.rate = 0.8;
+    utterance.pitch = 1.05;
+    if (onEnd) { utterance.onend = onEnd; utterance.onerror = onEnd; }
+    synth.speak(utterance);
+  }
+
+  function stop() { if (synth) synth.cancel(); }
+
+  // --- Simple sound effects with the Web Audio API --------------------------
+
+  let audioContext = null;
+
+  function tone(frequency, startTime, duration) {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = frequency;
+    gain.gain.setValueAtTime(0.18, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+    osc.connect(gain).connect(audioContext.destination);
+    osc.start(startTime);
+    osc.stop(startTime + duration);
+  }
+
+  /** 'good' = rising two notes, 'bad' = low buzz. */
+  function effect(kind) {
+    try {
+      audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioContext.currentTime;
+      if (kind === 'good') { tone(660, now, 0.15); tone(880, now + 0.13, 0.22); }
+      else { tone(220, now, 0.25); }
+    } catch (error) { /* sound is optional */ }
+  }
+
+  return { isAvailable: !!synth, speak, stop, effect };
+})();
+
+</script>
+  <script>
+/**
+ * storage.js
+ * -----------------------------------------------------------------------------
+ * Saves settings and score history in the browser (localStorage).
+ * Every call is wrapped in try/catch: some browsers block storage
+ * (private mode, embedded previews) and the app must still work.
+ * -----------------------------------------------------------------------------
+ */
+window.P2 = window.P2 || {};
+
+P2.storage = (function () {
+  'use strict';
+
+  const KEYS = {
+    settings: 'p2EnglishTest.settings.v1',
+    history: 'p2EnglishTest.history.v1',
+  };
+  const MAX_HISTORY = 60;
+
+  function read(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function write(key, value) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)); } catch (error) { /* ignore */ }
+  }
+
+  return {
+    loadSettings: (defaults) => Object.assign({}, defaults, read(KEYS.settings, {})),
+    saveSettings: (settings) => write(KEYS.settings, settings),
+    loadHistory: () => read(KEYS.history, []),
+    addHistory: (entry) => {
+      const history = read(KEYS.history, []);
+      history.unshift(entry);
+      write(KEYS.history, history.slice(0, MAX_HISTORY));
+    },
+    clearHistory: () => write(KEYS.history, []),
+  };
+})();
+
+</script>
+  <script>
+/**
+ * app.js
+ * -----------------------------------------------------------------------------
+ * User interface of the P2 English Test App.
+ *
+ * Screens: home · settings · practice menu · exam cover · question screen
+ *          (exam and practice) · results · answer review · history
+ *
+ * Rendering is plain HTML strings; every button carries a data-action
+ * attribute that is handled by one click listener (see ACTIONS).
+ * -----------------------------------------------------------------------------
+ */
+(function () {
+  'use strict';
+
+  const OPTION_LETTERS = ['ก', 'ข', 'ค', 'ง'];
+  const PART_ORDER = ['listening', 'choice', 'writing'];
+  const LISTEN_TIMES_IN_EXAM = 2;
+
+  const appRoot = document.getElementById('app');
+  const modalRoot = document.getElementById('modal-root');
+
+  // ---------------------------------------------------------------------------
+  // State
+  // ---------------------------------------------------------------------------
+
+  const DEFAULT_SETTINGS = {
+    name: '',
+    semester: new Date().getMonth() >= 9 || new Date().getMonth() <= 2 ? 2 : 1, // Oct–Mar = semester 2
+    length: 'full',
+    topicIds: null, // null = defaults for the semester
+  };
+
+  const state = {
+    screen: 'home',
+    settings: P2.storage.loadSettings(DEFAULT_SETTINGS),
+    test: null,          // { exam, answers, spellSlots, revealed, listenLeft, autoPlayed, current, ... }
+    result: null,        // computed after submitting
+    modal: null,         // 'confirmSubmit' | 'overview' | 'timeUp' | 'confirmQuit' | 'tooFewTopics' | 'confirmClear'
+    timerId: null,
+  };
+  if (!state.settings.topicIds) state.settings.topicIds = P2.defaultTopicsForSemester(state.settings.semester);
+
+  function saveSettings() { P2.storage.saveSettings(state.settings); }
+
+  // ---------------------------------------------------------------------------
+  // Small helpers
+  // ---------------------------------------------------------------------------
+
+  /** Escapes text for safe use inside HTML. */
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  const hasThai = (s) => /[ก-๙]/.test(s || '');
+
+  function formatTime(seconds) {
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function formatDate(timestamp) {
+    return new Date(timestamp).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function currentQuestion() { return state.test.exam.questions[state.test.current]; }
+
+  // ---------------------------------------------------------------------------
+  // Rendering of pictures and answer options ("display objects")
+  // ---------------------------------------------------------------------------
+
+  /** Scene with a box or table, for in / on / under / next to. */
+  function sceneHtml(display) {
+    const isTable = display.object === 'table';
+    const objectWidth = isTable ? 110 : 80;
+    const sceneWidth = 150;
+    let objectLeft = (sceneWidth - objectWidth) / 2;
+    let subjectLeft = sceneWidth / 2 - 20;
+    let subjectBottom = 0;
+    let subjectZ = 3;
+
+    if (display.pos === 'next to') { objectLeft = 4; subjectLeft = objectLeft + objectWidth + 2; subjectBottom = 0; }
+    if (display.pos === 'on') subjectBottom = isTable ? 68 : 50;
+    if (display.pos === 'under') subjectBottom = 0;
+    if (display.pos === 'in') { subjectBottom = 30; subjectZ = 1; }   // half hidden behind the box front
+
+    const objectHtml = isTable
+      ? `<div class="scene-table" style="left:${objectLeft}px"><div class="top"></div><div class="leg left"></div><div class="leg right"></div></div>`
+      : `<div class="scene-box" style="left:${objectLeft}px"></div>`;
+    return `<div class="scene" style="height:${display.pos === 'on' ? 120 : 100}px" role="img" aria-label="${esc(display.pos)}">
+      ${objectHtml}
+      <span class="scene-subject" style="left:${subjectLeft}px;bottom:${subjectBottom}px;z-index:${subjectZ}">${display.subject}</span>
+    </div>`;
+  }
+
+  /** HTML for a display object. `size` = 'picture' (big) or 'option'. */
+  function displayHtml(display, size) {
+    if (!display) return '';
+    switch (display.type) {
+      case 'emoji':
+        return size === 'picture' ? `<span class="big-emoji">${display.value}</span>` : `<span class="opt-emoji">${display.value}</span>`;
+      case 'swatch':
+        return `<span class="${size === 'picture' ? 'swatch-big' : 'swatch'}" style="background:${esc(display.value)}"></span>`;
+      case 'count':
+        return `<span class="count-grid">${Array(display.n).fill(display.value).join('')}</span>`;
+      case 'scene':
+        return sceneHtml(display);
+      default: {
+        const cls = hasThai(display.value) ? 'opt-text' : 'opt-text en';
+        return `<span class="${cls}">${esc(display.value)}</span>`;
+      }
+    }
+  }
+
+  /** Text form of an option, for the review ("คำตอบที่ถูก: ..."). */
+  function displayAsText(display) {
+    if (!display) return '';
+    if (display.type === 'text' || display.type === 'emoji') return display.value;
+    if (display.type === 'swatch') {
+      const color = P2.VOCABULARY_TOPICS.find((t) => t.id === 'colors').words.find((c) => c.swatch === display.value);
+      return color ? color.en : '';
+    }
+    if (display.type === 'scene') return `${display.subject} ${display.pos} the ${display.object}`;
+    return '';
+  }
+
+  /** Chooses the grid layout that fits the options best. */
+  function optionsLayoutClass(question) {
+    const types = question.options.map((o) => o.display.type);
+    if (types.every((t) => t !== 'text')) return 'grid-2';
+    const longest = Math.max(...question.options.map((o) => String(o.display.value).length));
+    return longest <= 14 ? 'grid-2 text-only' : '';
+  }
+
+  // ---------------------------------------------------------------------------
+  // Question body (shared by exam, practice and review)
+  // ---------------------------------------------------------------------------
+
+  /**
+   * @param {object} q        question
+   * @param {object} view     { answer, slots, revealed, listenLeft, interactive, mode }
+   */
+  function questionBodyHtml(q, view) {
+    let html = `<div class="question-instruction"><span class="question-number">${q.number}.</span>${esc(q.instructionTh)}</div>`;
+
+    if (q.passage) html += `<div class="passage">${esc(q.passage)}</div>`;
+
+    if (q.audio) {
+      const unlimited = view.mode !== 'exam' || view.revealed;
+      const left = unlimited ? '' : ` (ฟังได้อีก ${view.listenLeft} ครั้ง)`;
+      const disabled = !unlimited && view.listenLeft <= 0 ? 'disabled' : '';
+      html += `<div class="listen-box">
+        <button class="btn btn-accent listen-button" data-action="listen" ${disabled}>
+          <span class="speaker">🔊</span> ฟังเสียง${left}
+        </button>
+        ${view.revealed ? `<p class="muted en" style="margin-top:8px">“${esc(q.audio)}”</p>` : ''}
+      </div>`;
+    }
+
+    if (q.picture) html += `<div class="question-picture">${displayHtml(q.picture, 'picture')}</div>`;
+
+    if (q.promptEn) {
+      const isLong = q.promptEn.length > 24 || q.promptEn.includes('\n');
+      const speakButton = view.mode !== 'exam' && !hasThai(q.promptEn)
+        ? ` <button class="btn btn-secondary btn-small" data-action="speak" data-text="${esc(q.promptEn.replace(/_+/g, 'blank'))}" aria-label="ฟังคำอ่าน">🔊</button>` : '';
+      html += `<div class="question-prompt ${isLong ? 'long' : ''}">${esc(q.promptEn)}${speakButton}</div>`;
+    }
+
+    html += q.kind === 'spell' ? spellHtml(q, view) : optionsHtml(q, view);
+
+    if (view.revealed) html += feedbackHtml(q, view);
+    return html;
+  }
+
+  function optionsHtml(q, view) {
+    const buttons = q.options.map((option, i) => {
+      let cls = 'option';
+      if (view.revealed) {
+        if (i === q.correctIndex) cls += ' correct';
+        else if (view.answer === i) cls += ' wrong';
+      } else if (view.answer === i) cls += ' chosen';
+      const disabled = view.interactive && !view.revealed ? '' : 'disabled';
+      return `<button class="${cls}" data-action="choose" data-index="${i}" ${disabled}>
+        <span class="letter">${OPTION_LETTERS[i]}</span>${displayHtml(option.display, 'option')}
+      </button>`;
+    });
+    return `<div class="options ${optionsLayoutClass(q)}">${buttons.join('')}</div>`;
+  }
+
+  function spellHtml(q, view) {
+    const slots = view.slots || [];
+    let blankNumber = 0;
+    const slotHtml = q.template.map((letter, position) => {
+      if (letter !== null) return `<span class="slot given">${esc(letter)}</span>`;
+      const slotIndex = blankNumber++;
+      const tileIndex = slots[slotIndex];
+      const filled = tileIndex != null;
+      let cls = 'slot blank' + (filled ? ' filled' : '');
+      if (view.revealed) cls += filled && q.tiles[tileIndex] === q.answer[position] ? ' correct' : ' wrong';
+      const shown = filled ? q.tiles[tileIndex] : '';
+      const action = view.interactive && !view.revealed && filled ? `data-action="unslot" data-slot="${slotIndex}"` : '';
+      return `<span class="${cls}" ${action}>${esc(shown)}</span>`;
+    }).join('');
+
+    const used = new Set(slots.filter((s) => s != null));
+    const tileHtml = view.revealed ? '' : `<div class="tiles">${q.tiles.map((letter, i) =>
+      `<button class="tile" data-action="tile" data-index="${i}" ${used.has(i) || !view.interactive ? 'disabled' : ''}>${esc(letter)}</button>`).join('')}</div>`;
+
+    const checkButton = view.mode === 'practice' && !view.revealed
+      ? `<button class="btn btn-good btn-block" style="margin-top:16px" data-action="checkSpell" ${slots.length === countBlanks(q) && slots.every((s) => s != null) ? '' : 'disabled'}>ตรวจคำตอบ ✔</button>` : '';
+    return `<div class="spell-slots">${slotHtml}</div>${tileHtml}${checkButton}`;
+  }
+
+  function countBlanks(q) { return q.template.filter((l) => l === null).length; }
+
+  function feedbackHtml(q, view) {
+    const correct = P2.isCorrect(q, view.answer);
+    const rightAnswer = q.kind === 'spell' ? q.answer : displayAsText(q.options[q.correctIndex].display);
+    const speakable = q.kind === 'spell' ? q.answer : (hasThai(rightAnswer) ? '' : rightAnswer);
+    const speakButton = speakable && !/^[\p{Extended_Pictographic}\s]+$/u.test(speakable)
+      ? ` <button class="btn btn-secondary btn-small" data-action="speak" data-text="${esc(speakable)}">🔊</button>` : '';
+    const answerLine = correct ? '' : `<div class="answer-line">คำตอบที่ถูก: <strong>${esc(rightAnswer)}</strong>${speakButton}</div>`;
+    return `<div class="feedback ${correct ? 'good' : 'bad'}">
+      ${correct ? '✅ ถูกต้อง เก่งมาก!' : (view.answer == null ? '⚪ ไม่ได้ตอบข้อนี้' : '❌ ยังไม่ถูก')}
+      ${answerLine}
+      <div style="font-weight:400;margin-top:4px">💡 ${esc(q.explainTh)}</div>
+    </div>`;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Screens
+  // ---------------------------------------------------------------------------
+
+  function renderHome() {
+    const s = state.settings;
+    const voiceNotice = P2.speech.isAvailable ? ''
+      : '<div class="notice">⚠️ อุปกรณ์นี้อ่านออกเสียงไม่ได้ ข้อสอบการฟังจะไม่มีเสียง ลองเปิดด้วย Chrome หรือ Safari</div>';
+    return `
+      <div class="hero">
+        <div class="hero-mascot">🦉📝</div>
+        <h1>ข้อสอบภาษาอังกฤษ ป.2</h1>
+        <p class="muted en">P2 English Test – practice for the school midterm</p>
+      </div>
+      ${voiceNotice}
+      <div class="card">
+        <label for="student-name"><strong>ชื่อนักเรียน</strong></label>
+        <input id="student-name" type="text" maxlength="30" placeholder="เช่น น้องมะลิ" value="${esc(s.name)}">
+        <p class="muted" style="margin-top:8px">ภาคเรียนที่ ${s.semester} · ${s.length === 'full' ? 'ข้อสอบเต็ม 35 ข้อ 50 นาที' : 'ข้อสอบสั้น 20 ข้อ 25 นาที'} · ${s.topicIds.length} หัวข้อ</p>
+      </div>
+      <button class="btn btn-block menu-button" data-action="openCover">
+        <span class="menu-icon">📝</span><span>สอบกลางภาคเสมือนจริง<small>จับเวลา ฟัง–เลือกตอบ–เขียน รู้ผลเมื่อส่งข้อสอบ</small></span>
+      </button>
+      <button class="btn btn-block btn-accent menu-button" data-action="openPracticeMenu">
+        <span class="menu-icon">🎯</span><span>ฝึกทีละเรื่อง<small>ตอบแล้วรู้ผลทันที มีคำอธิบายภาษาไทย</small></span>
+      </button>
+      <div class="btn-row">
+        <button class="btn btn-secondary" data-action="openSettings">⚙️ เนื้อหาที่สอบ</button>
+        <button class="btn btn-secondary" data-action="openHistory">📊 ประวัติคะแนน</button>
+      </div>`;
+  }
+
+  function renderSettings() {
+    const s = state.settings;
+    const seg = (field, value, label) =>
+      `<button class="${s[field] === value ? 'active' : ''}" data-action="setSetting" data-field="${field}" data-value="${value}">${label}</button>`;
+    const topics = P2.TOPICS.map((t) => {
+      const badge = t.semester ? `เทอม ${t.semester}` : 'ทุกเทอม';
+      return `<label class="topic-item"><input type="checkbox" data-topic="${t.id}" ${s.topicIds.includes(t.id) ? 'checked' : ''}>
+        <span>${esc(t.nameTh)}</span><span class="badge">${badge}</span></label>`;
+    }).join('');
+    return `
+      <h2>⚙️ เนื้อหาที่สอบ</h2>
+      <p class="muted">เลือกให้ตรงกับหน่วยที่ครูบอกว่าจะออกสอบ (ดูจากสมุดหรือใบแจ้งของโรงเรียน) เพื่อให้ฝึกได้ตรงที่สุด</p>
+      <div class="card">
+        <h3>ภาคเรียน</h3>
+        <div class="segmented">${seg('semester', 1, 'ภาคเรียนที่ 1')}${seg('semester', 2, 'ภาคเรียนที่ 2')}</div>
+        <h3>ความยาวข้อสอบ</h3>
+        <div class="segmented">${seg('length', 'full', 'เต็ม 35 ข้อ')}${seg('length', 'short', 'สั้น 20 ข้อ')}</div>
+      </div>
+      <div class="card">
+        <h3>หัวข้อที่ออกสอบ (${s.topicIds.length})</h3>
+        <div class="btn-row" style="margin-bottom:12px">
+          <button class="btn btn-secondary btn-small" data-action="topicsDefault">ตามภาคเรียน</button>
+          <button class="btn btn-secondary btn-small" data-action="topicsAll">เลือกทั้งหมด</button>
+        </div>
+        <div class="topic-list">${topics}</div>
+      </div>
+      <button class="btn btn-block" data-action="goHome">✔ บันทึกและกลับหน้าหลัก</button>`;
+  }
+
+  function renderPracticeMenu() {
+    const buttons = P2.TOPICS.map((t) =>
+      `<button class="btn btn-secondary btn-block" style="justify-content:flex-start" data-action="startPractice" data-topic="${t.id}">${esc(t.nameTh)}</button>`).join('');
+    return `
+      <h2>🎯 ฝึกทีละเรื่อง</h2>
+      <p class="muted">เลือกเรื่องที่อยากฝึก ชุดละ 10 ข้อ</p>
+      ${buttons}
+      <button class="btn btn-block" data-action="goHome">🏠 หน้าหลัก</button>`;
+  }
+
+  /** Exam cover page, like the first page of a printed school paper. */
+  function renderCover() {
+    const s = state.settings;
+    const layout = P2.EXAM_LAYOUTS[s.length];
+    const total = layout.listening + layout.choice + layout.writing;
+    return `
+      <div class="card paper-cover">
+        <h1>แบบทดสอบกลางภาคเรียนที่ ${s.semester}<br>วิชาภาษาอังกฤษ</h1>
+        <div class="subtitle">ชั้นประถมศึกษาปีที่ 2</div>
+        <div class="paper-fields">
+          <div>ชื่อ ${esc(s.name || '..............................')}</div><div>ชั้น ป.2</div>
+          <div>จำนวน ${total} ข้อ ${total} คะแนน</div><div>เวลา ${layout.minutes} นาที</div>
+        </div>
+        <strong>คำชี้แจง</strong>
+        <ol class="instructions">
+          <li>ตอนที่ 1 การฟัง ${layout.listening} ข้อ – กดปุ่ม 🔊 ฟังได้ข้อละ 2 ครั้ง</li>
+          <li>ตอนที่ 2 เลือกคำตอบที่ถูกต้อง ${layout.choice} ข้อ (ก ข ค ง)</li>
+          <li>ตอนที่ 3 การเขียน ${layout.writing} ข้อ – แตะตัวอักษรเพื่อเติมคำ</li>
+          <li>ทำได้ทุกข้อ เปลี่ยนคำตอบได้ก่อนกด "ส่งข้อสอบ"</li>
+          <li>เมื่อหมดเวลา ระบบจะส่งข้อสอบให้อัตโนมัติ</li>
+        </ol>
+      </div>
+      <div class="notice">👂 เปิดเสียงโทรศัพท์หรือแท็บเล็ตก่อนเริ่ม และให้ลูกทำเองเหมือนอยู่ในห้องสอบ</div>
+      <button class="btn btn-block btn-good" data-action="startExam">เริ่มทำข้อสอบ ▶</button>
+      <button class="btn btn-block btn-secondary" data-action="goHome">กลับ</button>`;
+  }
+
+  /** The main question screen for both exam and practice. */
+  function renderQuestionScreen() {
+    const t = state.test;
+    const q = currentQuestion();
+    const isExam = t.exam.mode === 'exam';
+    const total = t.exam.questions.length;
+    const answeredCount = t.answers.filter((a) => a != null).length;
+    const progress = isExam ? answeredCount / total : (t.current + (t.revealed[t.current] ? 1 : 0)) / total;
+
+    // Part banner on the first question of each part (exam only).
+    const previous = t.exam.questions[t.current - 1];
+    const partBanner = isExam && (!previous || previous.part !== q.part)
+      ? `<div class="part-banner"><strong>${esc(P2.PART_INFO[q.part].titleTh)}</strong>${esc(P2.PART_INFO[q.part].instructionTh)}</div>` : '';
+
+    const status = isExam
+      ? `<span class="timer" id="timer">⏱ ${formatTime(secondsLeft())}</span>`
+      : `<span class="timer">⭐ ${practiceScore()} / ${total}</span>`;
+
+    const body = questionBodyHtml(q, {
+      answer: t.answers[t.current],
+      slots: t.spellSlots[t.current],
+      revealed: !!t.revealed[t.current],
+      listenLeft: t.listenLeft[t.current],
+      interactive: true,
+      mode: t.exam.mode,
+    });
+
+    const isLast = t.current === total - 1;
+    let nav;
+    if (isExam) {
+      nav = `<button class="btn btn-secondary" data-action="prev" ${t.current === 0 ? 'disabled' : ''}>◀ ก่อนหน้า</button>
+        <button class="btn btn-secondary btn-grid" data-action="openOverview" aria-label="สารบัญข้อสอบ">▦</button>
+        ${isLast ? '<button class="btn btn-good" data-action="askSubmit">ส่งข้อสอบ ✔</button>'
+                 : '<button class="btn" data-action="next">ถัดไป ▶</button>'}`;
+    } else {
+      const canGoOn = !!t.revealed[t.current];
+      nav = `<button class="btn btn-secondary" data-action="askQuit">✖ ออก</button>
+        ${isLast ? `<button class="btn btn-good" data-action="finishPractice" ${canGoOn ? '' : 'disabled'}>ดูผล ✔</button>`
+                 : `<button class="btn" data-action="next" ${canGoOn ? '' : 'disabled'}>ข้อต่อไป ▶</button>`}`;
+    }
+
+    return `
+      <div class="exam-top">
+        <div>
+          <div class="exam-progress">ข้อ ${t.current + 1} / ${total}</div>
+          <div class="muted" style="font-size:0.8rem">${esc(isExam ? 'ป.2 ภาษาอังกฤษ' : P2.topicName(q.topic))}</div>
+        </div>
+        ${status}
+        ${isExam ? '<button class="btn btn-secondary btn-small" data-action="askQuit">ออก</button>' : ''}
+      </div>
+      <div class="progress-bar"><div style="width:${Math.round(progress * 100)}%"></div></div>
+      ${partBanner}
+      <div class="card">${body}</div>
+      <nav class="exam-nav"><div class="inner">${nav}</div></nav>`;
+  }
+
+  function renderResults() {
+    const r = state.result;
+    const stars = r.percent >= 80 ? '⭐⭐⭐' : r.percent >= 60 ? '⭐⭐☆' : r.percent >= 40 ? '⭐☆☆' : '☆☆☆';
+    const message = r.percent >= 80 ? 'ยอดเยี่ยม! พร้อมสอบแล้ว 🎉'
+      : r.percent >= 60 ? 'ดีมาก! ฝึกเรื่องที่ยังผิดอีกนิดนะ 💪'
+      : r.percent >= 40 ? 'พยายามได้ดี ลองฝึกทีละเรื่องแล้วสอบใหม่ 📚'
+      : 'ไม่เป็นไร ค่อย ๆ ฝึกทีละเรื่องนะ 🌱';
+
+    const partRows = r.mode === 'exam' ? PART_ORDER.filter((p) => r.parts[p].total).map((p) =>
+      `<tr><td>${esc(P2.PART_INFO[p].titleTh)}</td><td>${r.parts[p].correct} / ${r.parts[p].total}</td></tr>`).join('') : '';
+
+    const topicRows = Object.keys(r.topics)
+      .map((id) => Object.assign({ id }, r.topics[id]))
+      .sort((a, b) => a.correct / a.total - b.correct / b.total)
+      .map((t) => {
+        const pct = Math.round((t.correct / t.total) * 100);
+        const color = pct >= 80 ? 'var(--color-good)' : pct >= 50 ? 'var(--color-accent)' : 'var(--color-bad)';
+        return `<tr><td><span class="${pct < 50 ? 'weak' : ''}">${esc(P2.topicName(t.id))}</span>
+          <div class="bar"><div style="width:${pct}%;background:${color}"></div></div></td>
+          <td>${t.correct}/${t.total}</td></tr>`;
+      }).join('');
+
+    const weakTopics = Object.keys(r.topics).filter((id) => r.topics[id].correct / r.topics[id].total < 0.6);
+    const weakButtons = weakTopics.slice(0, 4).map((id) =>
+      `<button class="btn btn-accent btn-block" data-action="startPractice" data-topic="${id}">🎯 ฝึก: ${esc(P2.topicName(id))}</button>`).join('');
+
+    return `
+      <div class="card score-hero">
+        <div class="muted">${esc(r.title)}${r.name ? ' · ' + esc(r.name) : ''}</div>
+        <div class="stars">${stars}</div>
+        <div class="score-big">${r.score} / ${r.total}</div>
+        <div>${r.percent}%</div>
+        ${r.mode === 'exam' ? `<div class="grade-badge">เกรด ${r.grade}</div>` : ''}
+        <p><strong>${message}</strong></p>
+        ${r.timeUsed != null ? `<p class="muted">ใช้เวลา ${formatTime(r.timeUsed)} นาที${r.timedOut ? ' (หมดเวลา)' : ''}</p>` : ''}
+      </div>
+      ${partRows ? `<div class="card"><h3>คะแนนแต่ละตอน</h3><table class="result-table">${partRows}</table></div>` : ''}
+      <div class="card"><h3>คะแนนแต่ละเรื่อง</h3><table class="result-table">${topicRows}</table></div>
+      ${weakButtons ? `<div class="card"><h3>ควรฝึกเพิ่ม</h3>${weakButtons}</div>` : ''}
+      <button class="btn btn-block" data-action="openReview">🔍 ดูเฉลยและคำอธิบาย</button>
+      <div class="btn-row">
+        <button class="btn btn-secondary" data-action="${r.mode === 'exam' ? 'openCover' : 'repeatPractice'}">🔄 ทำใหม่</button>
+        <button class="btn btn-secondary" data-action="goHome">🏠 หน้าหลัก</button>
+      </div>`;
+  }
+
+  function renderReview() {
+    const t = state.test;
+    const items = t.exam.questions.map((q, i) => {
+      const correct = P2.isCorrect(q, t.answers[i]);
+      const body = questionBodyHtml(q, {
+        answer: t.answers[i], slots: t.spellSlots[i], revealed: true,
+        listenLeft: 99, interactive: false, mode: 'review',
+      });
+      return `<div class="card review-item ${correct ? 'is-correct' : 'is-wrong'}" data-question="${i}">${body}</div>`;
+    }).join('');
+    const wrongCount = t.exam.questions.filter((q, i) => !P2.isCorrect(q, t.answers[i])).length;
+    return `
+      <h2>🔍 เฉลย</h2>
+      <p class="muted">ผิดหรือไม่ได้ตอบ ${wrongCount} ข้อ · กด 🔊 เพื่อฟังคำอ่าน</p>
+      ${items}
+      <button class="btn btn-block" data-action="openResults">◀ กลับไปที่คะแนน</button>`;
+  }
+
+  function renderHistory() {
+    const history = P2.storage.loadHistory();
+    const rows = history.length ? history.map((h) => `
+      <div class="history-row">
+        <div><strong>${esc(h.title)}</strong><div class="muted">${formatDate(h.date)}${h.name ? ' · ' + esc(h.name) : ''}</div></div>
+        <div style="text-align:right"><strong class="en">${h.score}/${h.total}</strong>
+          <div class="muted">${h.percent}%${h.grade ? ' · เกรด ' + h.grade : ''}</div></div>
+      </div>`).join('') : '<p class="muted">ยังไม่มีประวัติ ลองทำข้อสอบชุดแรกกันเลย!</p>';
+    return `
+      <h2>📊 ประวัติคะแนน</h2>
+      <div class="card">${rows}</div>
+      ${history.length ? '<button class="btn btn-secondary btn-block" data-action="askClearHistory">ลบประวัติทั้งหมด</button>' : ''}
+      <button class="btn btn-block" data-action="goHome">🏠 หน้าหลัก</button>`;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Modals
+  // ---------------------------------------------------------------------------
+
+  function renderModal() {
+    if (!state.modal) { modalRoot.innerHTML = ''; return; }
+    let content = '';
+    if (state.modal === 'confirmSubmit') {
+      const unanswered = state.test.answers.filter((a) => a == null).length;
+      content = `<h3>ส่งข้อสอบหรือยัง?</h3>
+        <p>${unanswered ? `⚠️ ยังไม่ได้ตอบ <strong>${unanswered}</strong> ข้อ` : 'ตอบครบทุกข้อแล้ว 👍'}</p>
+        <div class="btn-row">
+          <button class="btn btn-secondary" data-action="openOverview">ตรวจทาน</button>
+          <button class="btn btn-good" data-action="submitExam">ส่งข้อสอบ</button>
+        </div>`;
+    } else if (state.modal === 'overview') {
+      const buttons = state.test.exam.questions.map((q, i) => {
+        let cls = state.test.answers[i] != null ? 'answered' : '';
+        if (i === state.test.current) cls += ' current';
+        return `<button class="${cls}" data-action="jump" data-index="${i}">${i + 1}</button>`;
+      }).join('');
+      content = `<h3>สารบัญข้อสอบ</h3><p class="muted">สีฟ้า = ตอบแล้ว · แตะเพื่อไปที่ข้อนั้น</p>
+        <div class="overview-grid">${buttons}</div>
+        <div class="btn-row" style="margin-top:16px">
+          <button class="btn btn-secondary" data-action="closeModal">ปิด</button>
+          <button class="btn btn-good" data-action="askSubmit">ส่งข้อสอบ</button>
+        </div>`;
+    } else if (state.modal === 'timeUp') {
+      content = `<h3>⏰ หมดเวลา</h3><p>ระบบส่งข้อสอบให้แล้ว มาดูคะแนนกัน</p>
+        <button class="btn btn-block" data-action="closeModal">ดูคะแนน</button>`;
+    } else if (state.modal === 'tooFewTopics') {
+      content = `<h3>เลือกหัวข้อเพิ่ม</h3><p>กรุณาเลือกหัวข้อที่สอบอย่างน้อย 3 หัวข้อ</p>
+        <button class="btn btn-block" data-action="closeModal">ตกลง</button>`;
+    } else if (state.modal === 'confirmClear') {
+      content = `<h3>ลบประวัติคะแนนทั้งหมด?</h3><p>ลบแล้วกู้คืนไม่ได้</p>
+        <div class="btn-row">
+          <button class="btn btn-secondary" data-action="closeModal">ยกเลิก</button>
+          <button class="btn" data-action="clearHistory">ลบ</button>
+        </div>`;
+    } else if (state.modal === 'confirmQuit') {
+      content = `<h3>ออกจากการสอบ?</h3><p>คำตอบในชุดนี้จะไม่ถูกบันทึก</p>
+        <div class="btn-row">
+          <button class="btn btn-secondary" data-action="closeModal">ทำต่อ</button>
+          <button class="btn" data-action="quitTest">ออก</button>
+        </div>`;
+    }
+    modalRoot.innerHTML = `<div class="modal-backdrop" data-action="backdrop"><div class="modal" role="dialog">${content}</div></div>`;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Main render
+  // ---------------------------------------------------------------------------
+
+  const SCREENS = {
+    home: renderHome,
+    settings: renderSettings,
+    practiceMenu: renderPracticeMenu,
+    cover: renderCover,
+    question: renderQuestionScreen,
+    results: renderResults,
+    review: renderReview,
+    history: renderHistory,
+  };
+
+  function render(scrollTop) {
+    appRoot.innerHTML = SCREENS[state.screen]();
+    renderModal();
+    if (scrollTop !== false) window.scrollTo(0, 0);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Test flow
+  // ---------------------------------------------------------------------------
+
+  /** Creates the per-test state for an exam or a practice set. */
+  function startTest(exam) {
+    const n = exam.questions.length;
+    state.test = {
+      exam,
+      answers: Array(n).fill(null),
+      spellSlots: exam.questions.map((q) => (q.kind === 'spell' ? Array(countBlanks(q)).fill(null) : null)),
+      revealed: Array(n).fill(false),
+      listenLeft: Array(n).fill(LISTEN_TIMES_IN_EXAM),
+      autoPlayed: Array(n).fill(false),
+      current: 0,
+      startedAt: Date.now(),
+      endsAt: exam.minutes ? Date.now() + exam.minutes * 60 * 1000 : null,
+      practiceTopic: exam.mode === 'practice' ? exam.questions[0] && exam.questions[0].topic : null,
+    };
+    state.result = null;
+    state.screen = 'question';
+    stopTimer();
+    if (exam.mode === 'exam') state.timerId = setInterval(tickTimer, 1000);
+    showQuestion();
+  }
+
+  /** Renders the current question and plays its audio once on first view. */
+  function showQuestion() {
+    const t = state.test;
+    const q = currentQuestion();
+    P2.speech.stop();
+    if (q.audio && !t.autoPlayed[t.current]) {
+      t.autoPlayed[t.current] = true;
+      if (t.exam.mode === 'exam') t.listenLeft[t.current]--;
+      render();
+      setTimeout(() => P2.speech.speak(q.audio), 350);
+      return;
+    }
+    render();
+  }
+
+  function secondsLeft() {
+    const t = state.test;
+    return t && t.endsAt ? Math.max(0, Math.round((t.endsAt - Date.now()) / 1000)) : 0;
+  }
+
+  function tickTimer() {
+    if (!state.test || state.screen !== 'question') return;
+    const left = secondsLeft();
+    const timerEl = document.getElementById('timer');
+    if (timerEl) {
+      timerEl.textContent = '⏱ ' + formatTime(left);
+      timerEl.classList.toggle('warning', left <= 300);
+    }
+    if (left <= 0) {
+      submitExam(true);
+      state.modal = 'timeUp';
+      renderModal();
+    }
+  }
+
+  function stopTimer() {
+    if (state.timerId) clearInterval(state.timerId);
+    state.timerId = null;
+  }
+
+  function practiceScore() {
+    const t = state.test;
+    return t.exam.questions.filter((q, i) => t.revealed[i] && P2.isCorrect(q, t.answers[i])).length;
+  }
+
+  /** Scores the test, saves it in the history and shows the results. */
+  function computeResult(timedOut) {
+    const t = state.test;
+    const parts = { listening: { correct: 0, total: 0 }, choice: { correct: 0, total: 0 }, writing: { correct: 0, total: 0 } };
+    const topics = {};
+    let score = 0;
+    t.exam.questions.forEach((q, i) => {
+      const correct = P2.isCorrect(q, t.answers[i]);
+      if (correct) score++;
+      parts[q.part].total++;
+      if (correct) parts[q.part].correct++;
+      topics[q.topic] = topics[q.topic] || { correct: 0, total: 0 };
+      topics[q.topic].total++;
+      if (correct) topics[q.topic].correct++;
+    });
+    const total = t.exam.questions.length;
+    const percent = Math.round((score / total) * 100);
+    return {
+      mode: t.exam.mode,
+      title: t.exam.mode === 'exam' ? `สอบกลางภาค เทอม ${state.settings.semester}` : t.exam.titleTh,
+      name: state.settings.name,
+      score, total, percent,
+      grade: P2.thaiGrade(percent),
+      parts, topics, timedOut: !!timedOut,
+      timeUsed: t.exam.mode === 'exam' ? Math.round((Date.now() - t.startedAt) / 1000) : null,
+    };
+  }
+
+  function finishTest(timedOut) {
+    stopTimer();
+    P2.speech.stop();
+    state.result = computeResult(timedOut);
+    const r = state.result;
+    P2.storage.addHistory({
+      date: Date.now(), mode: r.mode, title: r.title, name: r.name,
+      score: r.score, total: r.total, percent: r.percent, grade: r.mode === 'exam' ? r.grade : null,
+    });
+    state.screen = 'results';
+    state.modal = null;
+    render();
+  }
+
+  function submitExam(timedOut) { finishTest(timedOut); }
+
+  // ---------------------------------------------------------------------------
+  // Actions (one handler per data-action)
+  // ---------------------------------------------------------------------------
+
+  const ACTIONS = {
+    goHome() { state.screen = 'home'; saveSettings(); render(); },
+    openSettings() { state.screen = 'settings'; render(); },
+    openPracticeMenu() { state.screen = 'practiceMenu'; render(); },
+    openHistory() { state.screen = 'history'; render(); },
+    openCover() {
+      if (state.settings.topicIds.length < 3) {
+        state.screen = 'settings';
+        state.modal = 'tooFewTopics';
+      } else {
+        state.screen = 'cover';
+      }
+      render();
+    },
+    openResults() { state.screen = 'results'; render(); },
+    openReview() { state.screen = 'review'; render(); },
+
+    setSetting(el) {
+      const field = el.dataset.field;
+      const value = field === 'semester' ? Number(el.dataset.value) : el.dataset.value;
+      state.settings[field] = value;
+      if (field === 'semester') state.settings.topicIds = P2.defaultTopicsForSemester(value);
+      saveSettings();
+      render(false);
+    },
+    topicsDefault() { state.settings.topicIds = P2.defaultTopicsForSemester(state.settings.semester); saveSettings(); render(false); },
+    topicsAll() { state.settings.topicIds = P2.TOPICS.map((t) => t.id); saveSettings(); render(false); },
+
+    startExam() {
+      startTest(P2.buildMockExam({
+        topicIds: state.settings.topicIds,
+        length: state.settings.length,
+        semester: state.settings.semester,
+      }));
+    },
+    startPractice(el) { startTest(P2.buildPractice(el.dataset.topic, 10)); },
+    repeatPractice() { startTest(P2.buildPractice(state.test.practiceTopic, 10)); },
+
+    listen() {
+      const t = state.test;
+      const q = currentQuestion();
+      if (t.exam.mode === 'exam' && !t.revealed[t.current]) {
+        if (t.listenLeft[t.current] <= 0) return;
+        t.listenLeft[t.current]--;
+        render(false);
+      }
+      P2.speech.speak(q.audio);
+    },
+    speak(el) { P2.speech.speak(el.dataset.text); },
+
+    choose(el) {
+      const t = state.test;
+      if (t.revealed[t.current]) return;
+      t.answers[t.current] = Number(el.dataset.index);
+      if (t.exam.mode === 'practice') reveal();
+      render(false);
+    },
+
+    tile(el) {
+      const t = state.test;
+      const slots = t.spellSlots[t.current];
+      const free = slots.indexOf(null);
+      if (free === -1) return;
+      slots[free] = Number(el.dataset.index);
+      updateSpellAnswer();
+      render(false);
+    },
+    unslot(el) {
+      const t = state.test;
+      t.spellSlots[t.current][Number(el.dataset.slot)] = null;
+      updateSpellAnswer();
+      render(false);
+    },
+    checkSpell() { reveal(); render(false); },
+
+    next() { state.test.current++; showQuestion(); },
+    prev() { state.test.current--; showQuestion(); },
+    jump(el) { state.test.current = Number(el.dataset.index); state.modal = null; showQuestion(); },
+
+    openOverview() { state.modal = 'overview'; renderModal(); },
+    askSubmit() { state.modal = 'confirmSubmit'; renderModal(); },
+    submitExam() { submitExam(false); },
+    finishPractice() { finishTest(false); },
+    askQuit() { state.modal = 'confirmQuit'; renderModal(); },
+    quitTest() { stopTimer(); P2.speech.stop(); state.test = null; state.modal = null; state.screen = 'home'; render(); },
+    closeModal() { state.modal = null; renderModal(); },
+    backdrop(el, event) { if (event.target === el && state.modal !== 'timeUp') { state.modal = null; renderModal(); } },
+
+    askClearHistory() { state.modal = 'confirmClear'; renderModal(); },
+    clearHistory() { P2.storage.clearHistory(); state.modal = null; render(false); },
+  };
+
+  /** Practice mode: show right/wrong immediately and play a sound. */
+  function reveal() {
+    const t = state.test;
+    const q = currentQuestion();
+    t.revealed[t.current] = true;
+    const correct = P2.isCorrect(q, t.answers[t.current]);
+    P2.speech.effect(correct ? 'good' : 'bad');
+  }
+
+  /** For spelling questions: answer = built word when all blanks are filled. */
+  function updateSpellAnswer() {
+    const t = state.test;
+    const q = currentQuestion();
+    const slots = t.spellSlots[t.current];
+    if (slots.some((s) => s == null)) { t.answers[t.current] = null; return; }
+    let blank = 0;
+    t.answers[t.current] = q.template.map((letter) => (letter !== null ? letter : q.tiles[slots[blank++]])).join('');
+  }
+
+  // ---------------------------------------------------------------------------
+  // Event wiring
+  // ---------------------------------------------------------------------------
+
+  function handleClick(event) {
+    const el = event.target.closest('[data-action]');
+    if (!el || el.disabled) return;
+    const action = ACTIONS[el.dataset.action];
+    if (action) action(el, event);
+  }
+
+  appRoot.addEventListener('click', handleClick);
+  modalRoot.addEventListener('click', handleClick);
+
+  // Name field and topic checkboxes update the settings without re-rendering.
+  appRoot.addEventListener('input', (event) => {
+    if (event.target.id === 'student-name') {
+      state.settings.name = event.target.value.trim();
+      saveSettings();
+    }
+  });
+  appRoot.addEventListener('change', (event) => {
+    const topicId = event.target.dataset && event.target.dataset.topic;
+    if (!topicId) return;
+    const ids = new Set(state.settings.topicIds);
+    if (event.target.checked) ids.add(topicId); else ids.delete(topicId);
+    state.settings.topicIds = P2.TOPICS.map((t) => t.id).filter((id) => ids.has(id));
+    saveSettings();
+    render(false);
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>
