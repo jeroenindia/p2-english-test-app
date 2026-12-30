@@ -251,6 +251,9 @@ input[type="text"] {
   font-family: var(--font-english); font-size: 1.7rem; font-weight: 800;
   background: var(--color-accent); color: #fff; box-shadow: 0 4px 0 #c97700;
 }
+.slot.word { width: auto; min-width: 58px; padding: 0 10px; font-size: 1.25rem; }
+.slot.given.word { min-width: 30px; }
+.tile.word { width: auto; padding: 0 14px; font-size: 1.25rem; }
 .tile:disabled { opacity: 0.25; box-shadow: none; }
 
 /* Feedback (practice) and explanation (review) */

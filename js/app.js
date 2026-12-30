@@ -41,6 +41,21 @@
   };
   if (!state.settings.topicIds) state.settings.topicIds = P2.defaultTopicsForSemester(state.settings.semester);
 
+  /**
+   * Topics added in a later version of the app are switched on once for
+   * people who already saved settings (if they are in their semester's defaults).
+   */
+  const TOPICS_VERSION = 2;
+  if ((state.settings.topicsVersion || 1) < TOPICS_VERSION) {
+    const newTopics = ['time', 'continuous', 'writing'];
+    const defaults = P2.defaultTopicsForSemester(state.settings.semester);
+    newTopics.forEach((id) => {
+      if (defaults.includes(id) && !state.settings.topicIds.includes(id)) state.settings.topicIds.push(id);
+    });
+    state.settings.topicsVersion = TOPICS_VERSION;
+    P2.storage.saveSettings(state.settings);
+  }
+
   function saveSettings() { P2.storage.saveSettings(state.settings); }
 
   // ---------------------------------------------------------------------------
@@ -96,6 +111,37 @@
     </div>`;
   }
 
+  /**
+   * Analog clock as SVG. Hour hand moves with the minutes (at half past
+   * three it points between 3 and 4), like a real school clock.
+   */
+  function clockHtml(display, size) {
+    const c = 50;
+    const numbers = Array.from({ length: 12 }, (_, i) => {
+      const n = i + 1;
+      const a = (n * 30 - 90) * Math.PI / 180;
+      return `<text x="${(c + 37 * Math.cos(a)).toFixed(1)}" y="${(c + 37 * Math.sin(a) + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#23324a">${n}</text>`;
+    }).join('');
+    const ticks = Array.from({ length: 60 }, (_, i) => {
+      const a = (i * 6 - 90) * Math.PI / 180;
+      const r1 = i % 5 === 0 ? 43 : 45;
+      return `<line x1="${(c + r1 * Math.cos(a)).toFixed(1)}" y1="${(c + r1 * Math.sin(a)).toFixed(1)}" x2="${(c + 47 * Math.cos(a)).toFixed(1)}" y2="${(c + 47 * Math.sin(a)).toFixed(1)}" stroke="#9aa5b8" stroke-width="${i % 5 === 0 ? 1.6 : 0.7}"/>`;
+    }).join('');
+    const hand = (angleDeg, length, width, color) => {
+      const a = (angleDeg - 90) * Math.PI / 180;
+      return `<line x1="${c}" y1="${c}" x2="${(c + length * Math.cos(a)).toFixed(1)}" y2="${(c + length * Math.sin(a)).toFixed(1)}" stroke="${color}" stroke-width="${width}" stroke-linecap="round"/>`;
+    };
+    const hourAngle = ((display.h % 12) + display.m / 60) * 30;
+    const minuteAngle = display.m * 6;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="clock">
+      <circle cx="${c}" cy="${c}" r="48" fill="#fff" stroke="#2f6fde" stroke-width="3"/>
+      ${ticks}${numbers}
+      ${hand(hourAngle, 24, 4.5, '#23324a')}
+      ${hand(minuteAngle, 36, 2.8, '#d93a3a')}
+      <circle cx="${c}" cy="${c}" r="3" fill="#23324a"/>
+    </svg>`;
+  }
+
   /** HTML for a display object. `size` = 'picture' (big) or 'option'. */
   function displayHtml(display, size) {
     if (!display) return '';
@@ -108,6 +154,8 @@
         return `<span class="count-grid">${Array(display.n).fill(display.value).join('')}</span>`;
       case 'scene':
         return sceneHtml(display);
+      case 'clock':
+        return clockHtml(display, size === 'picture' ? 150 : 96);
       default: {
         const cls = hasThai(display.value) ? 'opt-text' : 'opt-text en';
         return `<span class="${cls}">${esc(display.value)}</span>`;
@@ -124,6 +172,7 @@
       return color ? color.en : '';
     }
     if (display.type === 'scene') return `${display.subject} ${display.pos} the ${display.object}`;
+    if (display.type === 'clock') return `${display.h}:${String(display.m).padStart(2, '0')}`;
     return '';
   }
 
@@ -190,16 +239,27 @@
     return `<div class="options ${optionsLayoutClass(q)}">${buttons.join('')}</div>`;
   }
 
+  /** Expected tile per template position (letters, or words for sentences). */
+  function solutionTokens(q) { return q.solution || q.answer.split(''); }
+
+  /** Spelling answer as people read it: "This is a cat ." → "This is a cat." */
+  function spellAnswerText(q, answer) {
+    if (q.displayAnswer && answer === q.answer) return q.displayAnswer;
+    return q.joiner ? P2.prettySentence(answer) : answer;
+  }
+
   function spellHtml(q, view) {
     const slots = view.slots || [];
+    const solution = solutionTokens(q);
+    const wordClass = q.joiner ? ' word' : '';
     let blankNumber = 0;
     const slotHtml = q.template.map((letter, position) => {
-      if (letter !== null) return `<span class="slot given">${esc(letter)}</span>`;
+      if (letter !== null) return `<span class="slot given${wordClass}">${esc(letter)}</span>`;
       const slotIndex = blankNumber++;
       const tileIndex = slots[slotIndex];
       const filled = tileIndex != null;
-      let cls = 'slot blank' + (filled ? ' filled' : '');
-      if (view.revealed) cls += filled && q.tiles[tileIndex] === q.answer[position] ? ' correct' : ' wrong';
+      let cls = 'slot blank' + wordClass + (filled ? ' filled' : '');
+      if (view.revealed) cls += filled && q.tiles[tileIndex] === solution[position] ? ' correct' : ' wrong';
       const shown = filled ? q.tiles[tileIndex] : '';
       const action = view.interactive && !view.revealed && filled ? `data-action="unslot" data-slot="${slotIndex}"` : '';
       return `<span class="${cls}" ${action}>${esc(shown)}</span>`;
@@ -207,7 +267,7 @@
 
     const used = new Set(slots.filter((s) => s != null));
     const tileHtml = view.revealed ? '' : `<div class="tiles">${q.tiles.map((letter, i) =>
-      `<button class="tile" data-action="tile" data-index="${i}" ${used.has(i) || !view.interactive ? 'disabled' : ''}>${esc(letter)}</button>`).join('')}</div>`;
+      `<button class="tile${wordClass}" data-action="tile" data-index="${i}" ${used.has(i) || !view.interactive ? 'disabled' : ''}>${esc(letter)}</button>`).join('')}</div>`;
 
     const checkButton = view.mode === 'practice' && !view.revealed
       ? `<button class="btn btn-good btn-block" style="margin-top:16px" data-action="checkSpell" ${slots.length === countBlanks(q) && slots.every((s) => s != null) ? '' : 'disabled'}>ตรวจคำตอบ ✔</button>` : '';
@@ -218,8 +278,8 @@
 
   function feedbackHtml(q, view) {
     const correct = P2.isCorrect(q, view.answer);
-    const rightAnswer = q.kind === 'spell' ? q.answer : displayAsText(q.options[q.correctIndex].display);
-    const speakable = q.kind === 'spell' ? q.answer : (hasThai(rightAnswer) ? '' : rightAnswer);
+    const rightAnswer = q.kind === 'spell' ? spellAnswerText(q, q.answer) : displayAsText(q.options[q.correctIndex].display);
+    const speakable = q.kind === 'spell' ? rightAnswer : (hasThai(rightAnswer) || q.options[q.correctIndex].display.type === 'clock' ? '' : rightAnswer);
     const speakButton = speakable && !/^[\p{Extended_Pictographic}\s]+$/u.test(speakable)
       ? ` <button class="btn btn-secondary btn-small" data-action="speak" data-text="${esc(speakable)}">🔊</button>` : '';
     const answerLine = correct ? '' : `<div class="answer-line">คำตอบที่ถูก: <strong>${esc(rightAnswer)}</strong>${speakButton}</div>`;
@@ -266,7 +326,7 @@
     const s = state.settings;
     const seg = (field, value, label) =>
       `<button class="${s[field] === value ? 'active' : ''}" data-action="setSetting" data-field="${field}" data-value="${value}">${label}</button>`;
-    const topics = P2.TOPICS.map((t) => {
+    const topics = P2.TOPICS.filter((t) => !t.practiceOnly).map((t) => {
       const badge = t.semester ? `เทอม ${t.semester}` : 'ทุกเทอม';
       return `<label class="topic-item"><input type="checkbox" data-topic="${t.id}" ${s.topicIds.includes(t.id) ? 'checked' : ''}>
         <span>${esc(t.nameTh)}</span><span class="badge">${badge}</span></label>`;
@@ -292,12 +352,19 @@
   }
 
   function renderPracticeMenu() {
-    const buttons = P2.TOPICS.map((t) =>
-      `<button class="btn btn-secondary btn-block" style="justify-content:flex-start" data-action="startPractice" data-topic="${t.id}">${esc(t.nameTh)}</button>`).join('');
+    const button = (t, cls) =>
+      `<button class="btn ${cls} btn-block" style="justify-content:flex-start" data-action="startPractice" data-topic="${t.id}">${esc(t.nameTh)}</button>`;
+    const writingLevels = P2.TOPICS.filter((t) => t.practiceOnly).map((t) => button(t, 'btn-accent')).join('');
+    const others = P2.TOPICS.filter((t) => !t.practiceOnly && !t.examOnly).map((t) => button(t, 'btn-secondary')).join('');
     return `
       <h2>🎯 ฝึกทีละเรื่อง</h2>
       <p class="muted">เลือกเรื่องที่อยากฝึก ชุดละ 10 ข้อ</p>
-      ${buttons}
+      <div class="card">
+        <h3>✍️ ฝึกเขียน เริ่มจากพื้นฐาน</h3>
+        <p class="muted">ทำทีละขั้น: ตัวอักษร → คำ → ประโยค</p>
+        ${writingLevels}
+      </div>
+      ${others}
       <button class="btn btn-block" data-action="goHome">🏠 หน้าหลัก</button>`;
   }
 
@@ -760,7 +827,7 @@
     const slots = t.spellSlots[t.current];
     if (slots.some((s) => s == null)) { t.answers[t.current] = null; return; }
     let blank = 0;
-    t.answers[t.current] = q.template.map((letter) => (letter !== null ? letter : q.tiles[slots[blank++]])).join('');
+    t.answers[t.current] = q.template.map((token) => (token !== null ? token : q.tiles[slots[blank++]])).join(q.joiner || '');
   }
 
   // ---------------------------------------------------------------------------

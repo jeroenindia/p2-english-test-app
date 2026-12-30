@@ -44,7 +44,7 @@ window.P2 = window.P2 || {};
   const CHOICE_SECTION_ORDER = [
     'alphabet', 'numbers', 'colors', 'shapes', 'animals', 'school', 'body', 'family',
     'fruits', 'food', 'toys', 'clothes', 'weather', 'actions', 'feelings', 'days',
-    'prepositions', 'grammar', 'classroom', 'dialogue', 'reading',
+    'prepositions', 'time', 'continuous', 'grammar', 'classroom', 'dialogue', 'reading',
   ];
 
   /**
@@ -125,7 +125,9 @@ window.P2 = window.P2 || {};
     } else {
       const total = count || 10;
       const listening = drawQuestions([topicId], 'listening', 2, usedKeys);
-      const writing = drawQuestions([topicId], 'writing', 2, usedKeys);
+      const hasChoice = P2.recipesFor(topicId, 'choice').length > 0;
+      // Topics without multiple choice (the writing levels) fill the set with writing items.
+      const writing = drawQuestions([topicId], 'writing', hasChoice ? 2 : total - listening.length, usedKeys);
       const choice = drawQuestions([topicId], 'choice', total - listening.length - writing.length, usedKeys);
       questions = shuffle(choice.concat(listening, writing));
     }
@@ -142,11 +144,12 @@ window.P2 = window.P2 || {};
 
   /** Default topic selection per semester (what the midterm usually covers). */
   P2.defaultTopicsForSemester = function (semester) {
-    const skills = ['grammar', 'dialogue', 'classroom', 'reading'];
+    const skills = ['grammar', 'dialogue', 'classroom', 'reading', 'writing'];
     if (semester === 1) {
       return ['alphabet', 'numbers', 'colors', 'shapes', 'animals', 'school', 'body', 'family'].concat(skills);
     }
-    return ['numbers', 'animals', 'fruits', 'food', 'toys', 'clothes', 'weather', 'actions', 'feelings', 'days', 'prepositions'].concat(skills);
+    return ['numbers', 'animals', 'fruits', 'food', 'toys', 'clothes', 'weather', 'actions', 'feelings', 'days', 'prepositions',
+      'time', 'continuous'].concat(skills);
   };
 
   /**

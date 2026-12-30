@@ -20,6 +20,15 @@ runs fully offline. No server or install is needed.
 - The full answer key comes with Thai explanations and read-aloud.
 - Every test is generated fresh from the banks, so no two papers are the same.
 
+**Topics added in version 2**
+- **Telling the time (บอกเวลา):** an analog clock picture. Covers o'clock, half past, quarter past and quarter to. The child reads clocks and digital times, listens for a time, and writes it.
+- **Present continuous (กำลังทำอะไร: -ing):** am/is/are + -ing and the three spelling rules (read → reading, dance → dancing, swim → swimming). Includes picture questions, Thai meanings, listening, and building the -ing form with tiles.
+- **Writing from the basics (ฝึกเขียน เริ่มจากพื้นฐาน):** three levels in practice.
+  - Level 1, letters: small and capital letters, alphabet order, and capitals for names.
+  - Level 2, words: spelling from a picture, missing letters, and dictation.
+  - Level 3, sentences: putting words in order with a capital letter and a full stop, sentence dictation, and choosing between `.` and `?`.
+  - In the mock exam, the topic "writing" mixes words and sentences.
+
 **Practice by topic (ฝึกทีละเรื่อง)**: 10 questions per set, checked straight away with a sound, a Thai explanation and read-aloud.
 
 **Settings (เนื้อหาที่สอบ)**: choose the semester and the units the teacher said will be on the test. Each semester has its own default units.
@@ -34,6 +43,7 @@ css/styles.css              all styling (mobile first)
 js/data/vocabulary.js       word bank per unit (English, Thai, emoji picture)
 js/data/sentenceBank.js     grammar, conversation, classroom and reading items
 js/questionGenerators.js    turns the banks into questions (all question types)
+js/extraGenerators.js       telling the time, present continuous, writing levels 1–3
 js/examBuilder.js           assembles the mock exam / practice sets, Thai grade
 js/speech.js                read-aloud (Web Speech API) and sound effects
 js/storage.js               settings and history in localStorage

@@ -780,9 +780,22 @@ window.P2 = window.P2 || {};
       if (topicId === 'colors') add(fillMissingLetters.bind(null, 'colors'));
       if (topicId === 'numbers') add(spellNumber);
     }
+    // Topics added by other files (see extraGenerators.js) register here.
+    const extra = P2.EXTRA_RECIPES[topicId];
+    if (extra && extra[part]) extra[part].forEach(add);
     return recipes;
   };
 
+  /**
+   * Registry for topics defined in other files:
+   *   P2.EXTRA_RECIPES[topicId] = { choice: [fn], listening: [fn], writing: [fn] }
+   */
+  P2.EXTRA_RECIPES = P2.EXTRA_RECIPES || {};
+
   // Expose helpers that the exam builder needs.
-  P2.util = { shuffle, pickOne, randomInt };
+  P2.util = {
+    shuffle, pickOne, randomInt, pickDistinct, makeChoiceQuestion, asListening,
+    text, emoji, swatch, misspellings, makeScene, sceneSentence,
+    vocabTopicById, sceneSubjects, sceneLayouts, countables, colorWords,
+  };
 })();
